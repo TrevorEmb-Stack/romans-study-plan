@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Romans Study Plan | April 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,600&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --dark-blue: #1B3A6B;
+  --med-blue: #2E5FA3;
+  --light-blue: #D6E4F7;
+  --gold: #B8860B;
+  --light-gold: #FDF6E3;
+  --dark-gold: #8B6914;
+  --gray: #3A3A3A;
+  --light-gray: #F5F5F5;
+  --white: #FFFFFF;
+  --dark-red: #7B1C1C;
+  --light-red: #FDECEA;
+  --green: #1A5C2E;
+  --light-green: #E8F5E9;
+  --purple: #4A1A6B;
+  --light-purple: #F3E8FF;
+  --teal: #0D5C5C;
+  --light-teal: #E0F7F7;
+  --orange: #7A3B00;
+  --light-orange: #FFF3E0;
+  --bg: #0D1B35;
+  --bg2: #122040;
+  --card-bg: #FFFFFF;
+  --text: #1a1a1a;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Ubuntu', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* ── HEADER ─────────────────────────────────────────────── */
+.site-header {
+  background: linear-gradient(135deg, #0D1B35 0%, #1B3A6B 50%, #0D1B35 100%);
+  border-bottom: 3px solid var(--gold);
+  padding: 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.5);
+}
+.header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.header-title {
+  flex: 1;
+}
+.header-title h1 {
+  font-family: 'Playfair Display', serif;
+  color: var(--gold);
+  font-size: clamp(1.1rem, 3vw, 1.6rem);
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+}
+.header-title p {
+  color: #94B8E8;
+  font-size: 0.78rem;
+  font-weight: 300;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+.progress-bar-wrap {
+  flex: 1;
+  min-width: 180px;
+}
+.progress-label {
+  color: #94B8E8;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+  display: flex;
+  justify-content: space-between;
+}
+.progress-track {
+  background: rgba(255,255,255,0.1);
+  border-radius: 20px;
+  height: 8px;
+  overflow: hidden;
+}
+.progress-fill {
+  background: linear-gradient(90deg, var(--gold), #F0C040);
+  height: 100%;
+  border-radius: 20px;
+  transition: width 0.5s ease;
+}
+.progress-count {
+  color: #F0C040;
+  font-weight: 700;
+}
+
+/* ── GRID / NAV ─────────────────────────────────────────── */
+.layout {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 0;
+  min-height: calc(100vh - 80px);
+}
+@media(max-width: 768px) {
+  .layout { grid-template-columns: 1fr; }
+  .sidebar { display: none; }
+  .sidebar.open { display: block; position: fixed; top: 0; left: 0; width: 280px; height: 100vh; z-index: 200; overflow-y: auto; }
+}
+
+.sidebar {
+  background: #0A1628;
+  border-right: 1px solid rgba(184,134,11,0.2);
+  padding: 20px 0;
+  position: sticky;
+  top: 80px;
+  height: calc(100vh - 80px);
+  overflow-y: auto;
+}
+.sidebar::-webkit-scrollbar { width: 4px; }
+.sidebar::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+.sidebar h2 {
+  color: var(--gold);
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 0 20px 12px;
+  border-bottom: 1px solid rgba(184,134,11,0.2);
+  margin-bottom: 8px;
+}
+
+.day-nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 20px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s;
+  color: #8AA8D0;
+  font-family: 'Ubuntu', sans-serif;
+  font-size: 0.82rem;
+}
+.day-nav-btn:hover { background: rgba(46,95,163,0.2); color: #D6E4F7; }
+.day-nav-btn.active { background: rgba(46,95,163,0.35); color: #FFFFFF; }
+.day-nav-btn.done .check { color: var(--gold); }
+.day-nav-btn .check { width: 16px; height: 16px; border: 1.5px solid #4A6A9A; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 10px; transition: all 0.2s; }
+.day-nav-btn.done .check { background: var(--gold); border-color: var(--gold); color: #1B3A6B; }
+.day-num { font-weight: 700; color: inherit; min-width: 28px; }
+.day-nav-label { flex: 1; line-height: 1.3; }
+.day-nav-label small { display: block; font-size: 0.7rem; opacity: 0.6; margin-top: 1px; }
+
+/* ── MOBILE NAV TOGGLE ──────────────────────────────────── */
+.mobile-nav-toggle {
+  display: none;
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 300;
+  background: var(--gold);
+  color: var(--dark-blue);
+  border: none;
+  border-radius: 50%;
+  width: 52px;
+  height: 52px;
+  font-size: 1.4rem;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+}
+@media(max-width: 768px) { .mobile-nav-toggle { display: flex; align-items: center; justify-content: center; } }
+
+/* ── MAIN CONTENT ───────────────────────────────────────── */
+.main {
+  padding: 28px 32px;
+  background: #F0F4FA;
+}
+@media(max-width: 768px) { .main { padding: 16px; } }
+
+/* ── DAY CARD ───────────────────────────────────────────── */
+.day-card {
+  background: var(--white);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 24px rgba(27,58,107,0.1);
+  margin-bottom: 32px;
+  display: none;
+}
+.day-card.visible { display: block; animation: fadeIn 0.3s ease; }
+@keyframes fadeIn { from { opacity:0; transform: translateY(8px); } to { opacity:1; transform: translateY(0); } }
+
+/* DAY HEADER */
+.day-header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+}
+.day-header-left {
+  background: var(--dark-blue);
+  padding: 20px 24px;
+}
+.day-num-large {
+  font-family: 'Playfair Display', serif;
+  color: var(--gold);
+  font-size: 2.4rem;
+  font-weight: 900;
+  line-height: 1;
+}
+.day-date {
+  color: rgba(255,255,255,0.7);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  margin-top: 4px;
+}
+.day-header-right {
+  background: var(--med-blue);
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 200px;
+}
+@media(max-width: 560px) {
+  .day-header { grid-template-columns: 1fr; }
+  .day-header-right { min-width: unset; }
+}
+.readings-label {
+  color: var(--light-blue);
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.readings-text {
+  color: white;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+/* THEME */
+.theme-bar {
+  background: linear-gradient(90deg, #EEF4FF, #F8F0D8);
+  border-left: 4px solid var(--med-blue);
+  padding: 14px 24px;
+  font-weight: 600;
+  color: var(--dark-blue);
+  font-size: 0.95rem;
+  font-style: italic;
+}
+
+/* MARK COMPLETE */
+.complete-bar {
+  background: var(--light-gray);
+  padding: 10px 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid #E0E8F4;
+}
+.complete-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: 1.5px solid #AAC4E0;
+  border-radius: 20px;
+  padding: 6px 16px;
+  cursor: pointer;
+  font-family: 'Ubuntu', sans-serif;
+  font-size: 0.8rem;
+  color: var(--med-blue);
+  font-weight: 500;
+  transition: all 0.2s;
+}
+.complete-btn:hover { background: var(--light-blue); }
+.complete-btn.done { background: var(--light-green); border-color: var(--green); color: var(--green); }
+.complete-btn .cb-icon { font-size: 1rem; }
+
+/* SECTION */
+.section {
+  border-bottom: 1px solid #E8EFF8;
+}
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 24px;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.15s;
+}
+.section-header:hover { background: #F5F8FF; }
+.section-title {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.section-chevron {
+  color: #8AA8D0;
+  font-size: 0.8rem;
+  transition: transform 0.25s;
+}
+.section.collapsed .section-chevron { transform: rotate(-90deg); }
+.section-body {
+  padding: 0 24px 20px;
+  overflow: hidden;
+  transition: max-height 0.3s ease, opacity 0.3s ease;
+}
+.section.collapsed .section-body { max-height: 0 !important; padding-bottom: 0; opacity: 0; }
+
+/* KEY VERSE */
+.key-verse-box {
+  background: var(--light-blue);
+  border: 2px solid var(--med-blue);
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin-top: 4px;
+}
+.verse-ref {
+  display: inline-block;
+  font-weight: 700;
+  color: var(--dark-blue);
+  margin-bottom: 6px;
+  font-size: 0.95rem;
+}
+.verse-ref a {
+  color: var(--dark-blue);
+  text-decoration: none;
+  border-bottom: 2px solid var(--gold);
+  padding-bottom: 1px;
+  transition: color 0.15s, border-color 0.15s;
+}
+.verse-ref a:hover { color: var(--gold); border-color: var(--dark-blue); }
+.verse-text {
+  color: var(--gray);
+  font-style: italic;
+  line-height: 1.7;
+  font-size: 0.95rem;
+}
+
+/* INSIGHT BOXES */
+.insight-box {
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin-top: 4px;
+  line-height: 1.75;
+  font-size: 0.92rem;
+  color: var(--gray);
+}
+.insight-box.greek { background: var(--light-blue); border: 1.5px solid var(--med-blue); }
+.insight-box.cultural { background: var(--light-gray); border: 1.5px solid #CCCCCC; }
+.insight-box.proverbs { background: var(--light-gold); border: 1.5px solid var(--gold); }
+.insight-box-label {
+  font-weight: 700;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.insight-box.greek .insight-box-label { color: var(--med-blue); }
+.insight-box.cultural .insight-box-label { color: #555; }
+.insight-box.proverbs .insight-box-label { color: var(--dark-gold); }
+
+/* CROSS REFS */
+.crossref-box {
+  background: var(--light-blue);
+  border: 1.5px solid var(--med-blue);
+  border-radius: 8px;
+  padding: 14px 20px;
+  margin-top: 4px;
+}
+.crossref-box ul { list-style: none; padding: 0; }
+.crossref-box li {
+  padding: 5px 0 5px 20px;
+  position: relative;
+  font-size: 0.9rem;
+  color: var(--gray);
+  border-bottom: 1px solid rgba(46,95,163,0.1);
+}
+.crossref-box li:last-child { border-bottom: none; }
+.crossref-box li::before { content: "•"; position: absolute; left: 4px; color: var(--med-blue); font-weight: 700; }
+.crossref-box li a { color: var(--med-blue); text-decoration: none; font-weight: 500; border-bottom: 1px dotted var(--med-blue); }
+.crossref-box li a:hover { color: var(--dark-blue); border-bottom-style: solid; }
+
+/* APP TABLE */
+.app-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 4px;
+}
+@media(max-width: 600px) { .app-grid { grid-template-columns: 1fr; } }
+.app-cell {
+  border-radius: 8px;
+  padding: 14px 16px;
+  border: 1.5px solid;
+}
+.app-cell.business { background: var(--light-green); border-color: var(--green); }
+.app-cell.parenting { background: var(--light-purple); border-color: var(--purple); }
+.app-cell.spiritual { background: var(--light-teal); border-color: var(--teal); }
+.app-cell.life { background: var(--light-orange); border-color: var(--orange); }
+.app-cell-title {
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.app-cell.business .app-cell-title { color: var(--green); }
+.app-cell.parenting .app-cell-title { color: var(--purple); }
+.app-cell.spiritual .app-cell-title { color: var(--teal); }
+.app-cell.life .app-cell-title { color: var(--orange); }
+.app-cell p { font-size: 0.88rem; color: var(--gray); line-height: 1.65; }
+
+/* JOURNALS */
+.journal-box {
+  background: var(--light-red);
+  border: 1.5px solid var(--dark-red);
+  border-radius: 8px;
+  padding: 14px 20px;
+  margin-top: 4px;
+}
+.journal-box ol { list-style: none; padding: 0; counter-reset: jc; }
+.journal-box li {
+  padding: 7px 0 7px 28px;
+  position: relative;
+  font-size: 0.9rem;
+  color: var(--gray);
+  line-height: 1.65;
+  border-bottom: 1px solid rgba(123,28,28,0.12);
+  counter-increment: jc;
+}
+.journal-box li:last-child { border-bottom: none; }
+.journal-box li::before { content: counter(jc); position: absolute; left: 4px; top: 7px; background: var(--dark-red); color: white; width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.65rem; font-weight: 700; }
+
+/* PRAYER + ACTION */
+.pa-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 4px;
+}
+@media(max-width: 600px) { .pa-grid { grid-template-columns: 1fr; } }
+.pa-cell {
+  border-radius: 8px;
+  padding: 14px 16px;
+  border: 1.5px solid;
+}
+.pa-cell.prayer { background: var(--light-blue); border-color: var(--med-blue); }
+.pa-cell.action { background: var(--light-green); border-color: var(--green); }
+.pa-cell-title {
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.pa-cell.prayer .pa-cell-title { color: var(--med-blue); }
+.pa-cell.action .pa-cell-title { color: var(--green); }
+.pa-cell p { font-size: 0.88rem; color: var(--gray); line-height: 1.65; }
+
+/* NOTES */
+.notes-area {
+  background: white;
+  border: 1.5px solid #CCCCCC;
+  border-radius: 8px;
+  padding: 14px 20px;
+  margin-top: 4px;
+}
+.notes-area textarea {
+  width: 100%;
+  min-height: 100px;
+  border: none;
+  outline: none;
+  font-family: 'Ubuntu', sans-serif;
+  font-size: 0.9rem;
+  color: var(--gray);
+  resize: vertical;
+  line-height: 2;
+  background: repeating-linear-gradient(transparent, transparent 31px, #E0E8F4 31px, #E0E8F4 32px);
+}
+
+/* SECTION COLOUR CONFIGS */
+.section-header.verse-hdr { border-left: 4px solid var(--med-blue); }
+.section-header.greek-hdr { border-left: 4px solid var(--dark-blue); }
+.section-header.cultural-hdr { border-left: 4px solid #888; }
+.section-header.crossref-hdr { border-left: 4px solid var(--med-blue); }
+.section-header.proverbs-hdr { border-left: 4px solid var(--gold); }
+.section-header.app-hdr { border-left: 4px solid var(--green); }
+.section-header.journal-hdr { border-left: 4px solid var(--dark-red); }
+.section-header.pa-hdr { border-left: 4px solid var(--med-blue); }
+.section-header.notes-hdr { border-left: 4px solid #AAAAAA; }
+
+.section-title.verse-t { color: var(--med-blue); }
+.section-title.greek-t { color: var(--dark-blue); }
+.section-title.cultural-t { color: #555; }
+.section-title.crossref-t { color: var(--med-blue); }
+.section-title.proverbs-t { color: var(--dark-gold); }
+.section-title.app-t { color: var(--green); }
+.section-title.journal-t { color: var(--dark-red); }
+.section-title.pa-t { color: var(--med-blue); }
+.section-title.notes-t { color: #888; }
+
+/* OVERLAY */
+.sidebar-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 190; }
+.sidebar-overlay.show { display: block; }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-title">
+      <h1>Romans Study Plan</h1>
+      <p>April 2026 &nbsp;|&nbsp; Daily Proverbs</p>
+    </div>
+    <div class="progress-bar-wrap">
+      <div class="progress-label">
+        <span>Progress</span>
+        <span class="progress-count" id="progressCount">0 / 30 days</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill" style="width:0%"></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <h2>April 2026</h2>
+    <div id="dayNav"></div>
+  </aside>
+
+  <main class="main" id="main">
+    <div id="dayCards"></div>
+  </main>
+</div>
+
+<div class="sidebar-overlay" id="overlay" onclick="closeSidebar()"></div>
+<button class="mobile-nav-toggle" id="mobileNavBtn" onclick="toggleSidebar()" title="Day navigation">☰</button>
+
+<script>
+// ── BIBLE LINK HELPER ─────────────────────────────────────
+// Converts "Romans 1:16-17" -> https://www.bible.com/bible/114/ROM.1.16-17.NKJV
+const BOOK_MAP = {
+  "genesis":"GEN","exodus":"EXO","leviticus":"LEV","numbers":"NUM",
+  "deuteronomy":"DEU","joshua":"JOS","judges":"JDG","ruth":"RUT",
+  "1 samuel":"1SA","2 samuel":"2SA","1 kings":"1KI","2 kings":"2KI",
+  "1 chronicles":"1CH","2 chronicles":"2CH","ezra":"EZR","nehemiah":"NEH",
+  "esther":"EST","job":"JOB","psalm":"PSA","psalms":"PSA",
+  "proverbs":"PRO","ecclesiastes":"ECC","song of solomon":"SNG",
+  "isaiah":"ISA","jeremiah":"JER","lamentations":"LAM","ezekiel":"EZK",
+  "daniel":"DAN","hosea":"HOS","joel":"JOL","amos":"AMO",
+  "obadiah":"OBA","jonah":"JON","micah":"MIC","nahum":"NAM",
+  "habakkuk":"HAB","zephaniah":"ZEP","haggai":"HAG","zechariah":"ZEC",
+  "malachi":"MAL","matthew":"MAT","mark":"MRK","luke":"LUK",
+  "john":"JHN","acts":"ACT","romans":"ROM","1 corinthians":"1CO",
+  "2 corinthians":"2CO","galatians":"GAL","ephesians":"EPH",
+  "philippians":"PHP","colossians":"COL","1 thessalonians":"1TH",
+  "2 thessalonians":"2TH","1 timothy":"1TI","2 timothy":"2TI",
+  "titus":"TIT","philemon":"PHM","hebrews":"HEB","james":"JAS",
+  "1 peter":"1PE","2 peter":"2PE","1 john":"1JN","2 john":"2JN",
+  "3 john":"3JN","jude":"JUD","revelation":"REV",
+};
+
+function refToUrl(ref) {
+  // Strip parenthetical notes like "(LXX)" or "(cross-ref)"
+  const clean = ref.replace(/\s*\(.*?\)/g, '').trim();
+  // Match: optional number + book name + chapter + optional :verse
+  const m = clean.match(/^(\d\s+[\w\s]+|[\w\s]+?)\s+(\d+)(?::(\d+(?:-\d+)?))?/i);
+  if (!m) return null;
+  const bookKey = m[1].trim().toLowerCase();
+  const chapter = m[2];
+  const verse = m[3];
+  const abbr = BOOK_MAP[bookKey];
+  if (!abbr) return null;
+  const path = verse ? `${abbr}.${chapter}.${verse}.NKJV` : `${abbr}.${chapter}.NKJV`;
+  return `https://www.bible.com/bible/114/${path}`;
+}
+
+function bibleLink(ref, text) {
+  const url = refToUrl(ref) || `https://www.bible.com/bible/114/`;
+  return `<a href="${url}" target="_blank" rel="noopener" title="Open ${ref} in NKJV on Bible.com">${text || ref}</a>`;
+}
+
+function crossRefLink(ref) {
+  const clean = ref.replace(/\s*\(.*?\)/g, '').trim();
+  return `<li>${bibleLink(clean, ref)}</li>`;
+}
+
+// ── DATA ──────────────────────────────────────────────────
+const DAYS = [
+{day:1,date:"Tuesday, April 1, 2026",readings:"Romans 1:1-17 | Proverbs 1",verseRef:"Romans 1:16-17",
+verseText:"For I am not ashamed of the gospel, for it is the power of God for salvation to everyone who believes... For in it the righteousness of God is revealed from faith for faith.",
+theme:"The Gospel: Power, Identity, and the Courage to Live Unashamed",
+greek:"Paul opens with doulos (slave/servant) — a deliberate surrender of identity to Christ, radical in Roman culture where personal freedom was supreme. Euangelion (gospel) was the political language used for Caesar's decrees — Paul hijacks it for a greater Kingdom. Dunamis (power) is dynamic, explosive ability. The phrase 'from faith for faith' (ek pisteos eis pistin) suggests continuous forward momentum — faith generating more faith.",
+cultural:"Paul writes to Rome, the imperial capital. Declaring allegiance to a crucified Jew as Lord was politically subversive. Roman society operated on shame/honor dynamics — shame was social death. Paul's 'not ashamed' declaration is therefore an act of defiance against the entire social order.",
+crossRefs:["Romans 1:16-17","Psalm 119:46","Isaiah 28:16","Habakkuk 2:4","Galatians 1:11-12","1 Corinthians 1:18"],
+proverbs:"Proverbs 1 establishes the whole book's foundation. Lady Wisdom (chokmah) cries out at city gates — where commerce and law happened. The 'simple' (peti) is not stupid but undecided, easily swayed. V.7: the fear of the Lord (yirat YHWH) is reshit — first in rank and priority. This is not terror but reverent awe that re-orders all other priorities.",
+business:"Identity rooted in Christ produces consistency that clients and teams trust. Audit one area where fear of others' opinion drives your decisions rather than your convictions. Your core value proposition should be something you are unapologetically clear about.",
+parenting:"Children absorb identity from watching parents. If they observe you operating from shame or people-pleasing, they learn that approval defines worth. Today, model conviction — make one visible decision based on your values, not on what is popular.",
+spiritual:"Paul's self-identification as 'a servant of Christ Jesus, called to be an apostle' is entirely gospel-derived. Your calling precedes your achieving. Meditate on the truth that God called you before you had anything to show for it (Romans 8:30).",
+life:"In social circles, friendships, and neighbourhoods, faith will sometimes make you the odd one out. Romans 1:16 is a call to unapologetic integrity in every room you enter.",
+journals:["Where in my life do I feel most tempted to hide or soften my convictions? What would 'not ashamed' look like practically this week?","Proverbs 1:7 says the fear of the Lord is the beginning of wisdom. How does this reframe how I approach my most important decisions right now?"],
+prayer:"Boldness rooted in identity. Ask God for clarity on who you are in Christ and courage to operate from that truth in every sphere.",
+action:"Write your personal mission statement as a believer in one sentence. Include your business, family, and faith dimensions. Frame it and place it where you will see it daily."},
+
+{day:2,date:"Wednesday, April 2, 2026",readings:"Romans 1:18-32 | Proverbs 2",verseRef:"Romans 1:21",
+verseText:"For although they knew God, they did not honor him as God or give thanks to him, but they became futile in their thinking, and their foolish hearts were darkened.",
+theme:"Suppressed Truth, Darkened Minds, and the Wisdom That Protects",
+greek:"Asebeia (ungodliness) and adikia (unrighteousness) are humanity's twin problems. Katechonton (suppress) means to actively hold down — truth is not absent, it is being violently resisted. The result is adokimos nous — a mind that fails the test, like counterfeit currency rejected at market. Mataiotes (futility) describes thinking that produces nothing of lasting value.",
+cultural:"Paul draws on a Hellenistic Jewish critique of Gentile idolatry found in Wisdom of Solomon 13:1-9. His Roman audience would know the elaborate pantheon. Paul argues idolatry is not ignorance — it is willful rejection of what creation already reveals.",
+crossRefs:["Romans 1:18-32","Psalm 19:1-4","Acts 17:24-28","Ephesians 4:17-19","Jeremiah 2:11"],
+proverbs:"Proverbs 2 frames wisdom as a treasure hunt requiring active seeking (v.4 — silver, hidden treasure). Biyn (understanding) means to discern between, to separate like a judge. V.11-12: wisdom's protection is practical — it guards your path, decisions, and associations. The Hebrew concept of protection here is not passive insulation but active discernment that keeps danger at arm's length.",
+business:"Darkened thinking produces foolish decisions. Ungrateful, self-glorifying leaders lose discernment. Practice intentional gratitude for your business, team, and clients. Gratitude keeps perception clear and prevents the entitled mindset that destroys good organisations.",
+parenting:"Suppressing truth creates a culture of self-deception in families. Children who are never told hard truths in love grow up unable to handle reality. Find one age-appropriate moment to speak honest, kind truth to your child rather than taking the easy, comfortable path.",
+spiritual:"The drift described in Romans 1:21-23 begins with ingratitude. Build a daily gratitude practice into your spiritual rhythm — not as a positive-thinking technique, but as a theological discipline that keeps God central.",
+life:"What beliefs about success, money, or relationships have you absorbed from culture without examining them against truth? Today, identify one cultural assumption you have accepted uncritically.",
+journals:["In what areas might I be suppressing truth I already know — about God, myself, or how I treat people?","Proverbs 2 promises wisdom protects from perverse voices. What perverse thinking or voices do I need to guard against in my industry right now?"],
+prayer:"Clarity of mind and a grateful heart. Ask God to reveal any area where self-deception has crept into your worldview.",
+action:"Identify one belief you hold about business, money, or success that needs examination against scripture. Write it down. Research it this week with one Bible passage and one trusted book or mentor."},
+
+{day:3,date:"Thursday, April 3, 2026",readings:"Romans 2:1-16 | Proverbs 3",verseRef:"Romans 2:1",
+verseText:"Therefore you have no excuse, O man, every one of you who judges. For in passing judgment on another you condemn yourself, because you, the judge, practice the very same things.",
+theme:"Judgment, Integrity, and the Business of Living What You Preach",
+greek:"Paul's 'therefore' (dio) links sharply to chapter 1. Krino (judge) appears 10 times in this passage. Anoché (forbearance) and makrothumia (long-suffering) in v.4 are God's posture — not weakness, but withheld judgment designed to produce metanoia (a complete change of mind and direction).",
+cultural:"Paul addresses the Jewish moralist who held Torah as a badge of superiority over Gentiles. Having the law and teaching it does not earn exemption from its judgment. In Roman society, social class created legal exemptions. Paul destroys that logic in the spiritual realm.",
+crossRefs:["Romans 2:1-16","Matthew 7:1-5","Luke 12:47-48","Ecclesiastes 12:14","2 Corinthians 5:10","Psalm 62:12"],
+proverbs:"Proverbs 3:5-6 is the most famous wisdom text. V.9-10: honour God with your wealth firstfruits — priority giving before expenses. V.27-28: do not withhold good from those to whom it is due — a direct business ethics principle about paying on time and delivering on promises.",
+business:"Leaders who cannot be corrected become dangerous. The gap between what you teach and what you live erodes trust faster than any external threat. Ask one trusted colleague for honest feedback on one specific blind spot this week.",
+parenting:"Parenting is the most relentless mirror of hypocrisy. Children do not do what you say — they do what you do. Identify one standard you hold for your children that you do not consistently model yourself.",
+spiritual:"God's forbearance in v.4 is designed to lead to repentance, not to be mistaken for approval. Reflect today on an area where you may have interpreted God's patience as permission.",
+life:"Who in your personal life are you treating with less integrity than you would show a business client? God will render to each person according to his works (v.6) — this applies everywhere.",
+journals:["Where do I hold others to standards I do not hold myself to — in my team, partnerships, or personal relationships?","Proverbs 3:5-6 is about trusting God with a specific decision. What is that decision, and what does 'not leaning on my own understanding' look like in it?"],
+prayer:"Integrity and consistency. Pray for the humility to live what you profess and courage to close the gap where you fall short.",
+action:"Review one policy or expectation you hold for your team. Ask honestly: do I live this? If not, either change the standard or change your behaviour. Write your answer down."},
+
+{day:4,date:"Friday, April 4, 2026",readings:"Romans 2:17-29 | Proverbs 4",verseRef:"Romans 2:29",
+verseText:"But a Jew is one inwardly, and circumcision is a matter of the heart, by the Spirit, not by the letter. His praise is not from man but from God.",
+theme:"Circumcision of the Heart: Inward Transformation Over Outward Performance",
+greek:"Paul attacks performance-religion. The Jew in v.17 'rests' (epanapauo) in the law and 'boasts' (kauchaomai) in God — both imply settled, smug confidence in outward identity. Heart circumcision (kardia peritome) is internal surgery — cutting away pride, self-sufficiency, and hardness. This concept was already present in Deuteronomy 30:6 and Jeremiah 4:4.",
+cultural:"Circumcision was the most visible marker of Jewish covenant identity, performed at 8 days old. Paul's argument that this external marker means nothing without internal transformation was scandalous. It dissolved the boundary that separated Jews from Gentiles before God.",
+crossRefs:["Romans 2:17-29","Deuteronomy 10:16","Jeremiah 4:4","Ezekiel 36:26-27","Colossians 2:11","1 Samuel 16:7"],
+proverbs:"Proverbs 4 is Solomon passing wisdom to his son. V.7: wisdom is reshit (first in rank). V.18: the path of the righteous is like the dawn getting brighter — compound growth applied to character. V.23: the Hebrew wellspring of life (motsa chayyim) means all your outputs flow from your inner source. Your inner world is your most strategic asset.",
+business:"Performance without transformation is unsustainable. You can fake culture for a season, but what is inside eventually shows up in hiring decisions, client relationships, and crisis responses. Today, invest in your inner life as seriously as your business strategy.",
+parenting:"The greatest thing you will ever give your children is not opportunity, education, or money — it is the demonstration of a transformed inner life. Children who see parents genuinely working on their character learn that growth is possible and worth pursuing.",
+spiritual:"V.23 is an invitation to radical interiority. Schedule 30 minutes this week specifically for silent reflection or prayer with no agenda — just listening. Put it on your calendar now.",
+life:"What external markers or achievements are you relying on to feel okay about yourself? Titles, net worth, reputation? Identify one and examine what it would mean to release your identity from it.",
+journals:["What religious, professional, or social 'badges' do I rely on to justify myself? How would my daily life change if I stripped those away?","Proverbs 4:23 says to guard your heart above all else. What is currently flowing out of my heart into my business relationships and decisions?"],
+prayer:"A transformed heart. Ask God to reveal where outward performance has replaced genuine inward change.",
+action:"Schedule 30 minutes this week for silent reflection with no agenda — just listening. Block it in your calendar right now before finishing this session."},
+
+{day:5,date:"Saturday, April 5, 2026",readings:"Romans 3:1-20 | Proverbs 5",verseRef:"Romans 3:10-11",
+verseText:"As it is written: None is righteous, no, not one; no one understands; no one seeks for God.",
+theme:"The Universal Indictment: Honest Assessment as the Starting Point of Growth",
+greek:"Paul's catena (chain of OT quotes) in vv.10-18 draws from Psalms and Isaiah — a devastating composite of human nature unrestrained. Ouk estin dikaios (there is none righteous) uses the absolute Greek negative ouk — zero exceptions. Hustereō (fall short, v.23) is present tense and ongoing — continually failing to reach the target of doxa (glory), the full expressed nature of God.",
+cultural:"Paul's catena is a classic Jewish teaching technique called charaz — stringing pearls. He uses the Jews' own scriptures to indict them alongside the Gentiles. The effect is devastating: you cannot escape the verdict of your own authoritative texts.",
+crossRefs:["Romans 3:1-20","Psalm 14:1-3","Psalm 5:9","Isaiah 59:7-8","Ecclesiastes 7:20","1 Kings 8:46"],
+proverbs:"Proverbs 5 warns about the 'forbidden woman' whose lips drip honey but whose end is bitter (v.3-4). This applies to every seductive trap: fast money schemes, compromised integrity deals, relationships built on manipulation. V.15-19: drink from your own cistern — build and nurture what is legitimately yours.",
+business:"No honest improvement can happen without an honest diagnosis. Admitting weakness is not failure — it is the beginning of growth. Conduct a brutally honest audit of one area of your business today. Name what is not working without excuse-making.",
+parenting:"Children need to see parents acknowledge failure honestly. When you make a mistake in front of your child today, name it simply: 'I was wrong about that. I am going to fix it.' This is one of the most powerful parenting moments available to you.",
+spiritual:"The universal indictment in Romans 3 is not designed to crush but to equalise — bringing every person to the same starting line before grace. Receive this not as condemnation but as liberation from the exhausting project of self-justification.",
+life:"Where in your non-business life have you been avoiding an honest audit? A friendship, a habit, a pattern in how you handle conflict? Today, name it clearly to yourself and to God.",
+journals:["Where in my business or leadership have I been avoiding an honest audit because the results might be uncomfortable?","Proverbs 5 warns against what looks attractive but leads to destruction. What opportunities or habits in my life fit that profile right now?"],
+prayer:"Humility and honest self-awareness. Pray for the courage to see yourself and your situation clearly, and the grace to begin where you actually are.",
+action:"List 3 genuine weaknesses in your current business operations or personal leadership. For each one, write one specific action you will take this month to address it."},
+
+{day:6,date:"Sunday, April 6, 2026",readings:"Romans 3:21-31 | Proverbs 6",verseRef:"Romans 3:24",
+verseText:"...and are justified by his grace as a gift, through the redemption that is in Christ Jesus.",
+theme:"Justified by Grace: The Economy of Heaven and How It Redefines Value",
+greek:"Dikaiosune (righteousness) appears five times. Dikaioo (justify) is a law-court verdict. Apolutrosis (redemption) is a marketplace term — the price paid to release a slave. Hilasterion (propitiation) in v.25 is the Greek word for the Ark's mercy seat where atonement blood was sprinkled on Yom Kippur. Paul layers legal, commercial, and temple imagery simultaneously.",
+cultural:"Paul uses three Roman cultural metaphors: (1) Law court — justification; (2) Slave market — redemption; (3) Temple — propitiation. Every Roman citizen would recognise these contexts. The Roman legal system was notoriously corrupt. God's court operates on a completely different economy.",
+crossRefs:["Romans 3:21-31","Leviticus 16:14-15","Isaiah 53:4-6","Galatians 3:13","2 Corinthians 5:21","Hebrews 9:11-14"],
+proverbs:"Proverbs 6:1-5: do not pledge security for another's debt carelessly — wisdom about financial entanglement. V.6-11: the ant works without supervision, stores in season — the model of the intrinsically driven leader. V.16-19: the seven abominations — note that sowing discord among brothers is on the same list as murder. Division in teams is a serious moral failure.",
+business:"A grace-filled leader does not assign worth based on performance. They invest in people as image-bearers, not as human capital. Today, look for one person in your business to affirm — not for what they produced, but for who they are.",
+parenting:"Grace changes how you respond to a child's failure. Instead of shame ('I can't believe you did that'), try restoration ('That was wrong. Here is how we make it right. You are still fully loved'). Practice this language intentionally this week.",
+spiritual:"Receive grace deeply enough today to give it freely. We drift back toward performance-based living. Remind yourself this morning: you are not justified by what you produce.",
+life:"In your neighbourhood, extended family, or social life — is there someone you have written off because of their failures? The economy of grace is scandalously generous. Who needs you to extend it today?",
+journals:["How does understanding that my worth is not based on performance change how I lead — toward myself and toward my team?","Proverbs 6:16-19 lists seven abominations. Which of these most commonly shows up in business culture today, and which do I need to guard against in myself?"],
+prayer:"Receive grace deeply enough to give it freely. Ask God to transform how you measure value — in yourself and in others.",
+action:"Write a personal note to one team member this week — not about performance, but about who they are and what you appreciate about them as a person. Send it."},
+
+{day:7,date:"Monday, April 7, 2026",readings:"Romans 4:1-25 | Proverbs 7",verseRef:"Romans 4:20-21",
+verseText:"No unbelief made him waver concerning the promise of God, but he grew strong in his faith as he gave glory to God, fully convinced that God was able to do what he had promised.",
+theme:"Faith Like Abraham: Believing Before You See and Building on Promise",
+greek:"Logidzomai (credited/reckoned) appears 11 times in Romans 4 — an accounting term meaning to post to someone's account. Endunamoo (grew strong) means to be actively empowered — faith energizes, it does not merely endure. Plerophoreo (fully convinced) means to be carried to full capacity, like a ship under full sail.",
+cultural:"Abraham was the founding father of the Jewish nation — their supreme hero. Paul's argument that Abraham was justified before circumcision (Genesis 15 precedes Genesis 17) makes Abraham the father of all who believe, Jew and Gentile alike. This demolished Jewish ethnic exclusivity.",
+crossRefs:["Romans 4:1-25","Genesis 15:6","Hebrews 11:8-12","James 2:21-24","Isaiah 51:1-2"],
+proverbs:"Proverbs 7 narrates a young man 'lacking sense' (chasar lev — literally empty-hearted) falling prey to seduction. He goes at twilight (v.9) — liminal time. Leaders make worst decisions at the boundaries: when tired, when celebrating, when under pressure. V.2: keep wisdom as the apple of your eye (ishon — the pupil, the most protected part).",
+business:"Abraham 'considered not his own body' (v.19) — he refused to let present circumstances define future possibility. Where have you allowed current circumstances to shrink your vision of what God can do through your business? Write the original vision down again today.",
+parenting:"Children need to hear parents verbalize faith — specifically naming what you are trusting God for as a family. Consider sharing one promise you are believing God for with your family this week in age-appropriate language.",
+spiritual:"The 'fully convinced' posture of Abraham was sustained through a long waiting period. Identify one promise God has given you that you are struggling to hold. Pray over it specifically and find one scripture to anchor it.",
+life:"Faith operates outside the church walls too. In your friendships, health decisions, financial planning — where are you being called to move forward without all the evidence in hand? Name it and take one step.",
+journals:["What promise has God given me — about my calling, my business, my family — that I am struggling to hold onto? What is making me waver?","Proverbs 7 warns about vulnerability at the edges. When and where am I most vulnerable to poor decisions? What structures can I put in place?"],
+prayer:"Steadfast faith. Pray specifically over promises God has given you that feel distant or impossible. Name them aloud before God.",
+action:"Write out one specific promise you are believing God for in your business or life. Find one scripture that supports it. Pray it aloud every morning this week."},
+
+{day:8,date:"Tuesday, April 8, 2026",readings:"Romans 5:1-11 | Proverbs 8",verseRef:"Romans 5:3-4",
+verseText:"Not only that, but we rejoice in our sufferings, knowing that suffering produces endurance, and endurance produces character, and character produces hope.",
+theme:"Peace With God: The Foundation That Makes Suffering Productive",
+greek:"Eirene (peace) in v.1 is the Greek translation of Hebrew shalom — not the absence of conflict but a comprehensive flourishing. Kauchometha (rejoice/boast) in v.3 applied to suffering is deliberately shocking. Thlipsis (suffering/tribulation) literally means pressure, like grapes being crushed. Hupomone (endurance) is not passive resignation but active perseverance under load.",
+cultural:"Stoic philosophy also valued endurance of hardship, but for personal virtue and control. Paul's framework is entirely different — suffering is not endured to prove strength but is transformed by hope into a pathway to character and ultimately to the love of God poured out through the Spirit.",
+crossRefs:["Romans 5:1-11","James 1:2-4","2 Corinthians 4:17","Psalm 30:5","Isaiah 40:31","John 16:33"],
+proverbs:"Proverbs 8 is wisdom personified as a woman at the crossroads (v.2-3) — where decisions are made, where paths diverge. V.22-31: wisdom was present at creation, a master craftsman beside God. V.34-35: the one who finds wisdom finds life and favour from the Lord. Seeking wisdom is not an intellectual exercise — it is a life-or-death pursuit.",
+business:"Thlipsis (pressure) is the raw material of character, and character is the foundation of sustainable leadership. The difficulty in your business right now is not an obstacle to your development — it is the means of it. Reframe one current pressure as a classroom.",
+parenting:"Children who are shielded from all difficulty do not develop hupomone. Intentionally allow your children to experience age-appropriate struggle without immediate rescue. Then debrief with them: 'What did you learn? How did you feel? What would you do differently?'",
+spiritual:"The love of God 'poured into our hearts through the Holy Spirit' (v.5) is the anchor of the entire chain. Without this experiential dimension, theology becomes cold. Today, ask for a fresh filling of the Spirit and a tangible sense of God's love.",
+life:"Every person faces seasons of thlipsis. The question is not whether suffering will come but whether you have a framework for it that produces something worthwhile. What is your current season of pressure producing in you?",
+journals:["What current pressure or trial in my life is producing something in me — even if I cannot fully see it yet? Can I name what is being built?","Proverbs 8 pictures wisdom calling at the crossroads. What crossroads am I standing at right now, and what is wisdom saying?"],
+prayer:"Gratitude in suffering. Ask God to give you eyes to see what he is building through the pressures you are currently under.",
+action:"Write down one current trial or pressure. Then write 3 character qualities it could be developing if you engage it well. Commit to one response this week that leans into growth rather than avoidance."},
+
+{day:9,date:"Wednesday, April 9, 2026",readings:"Romans 5:12-21 | Proverbs 9",verseRef:"Romans 5:17",
+verseText:"For if, because of one man's trespass, death reigned through that one man, much more will those who receive the abundance of grace and the free gift of righteousness reign in life through the one man Jesus Christ.",
+theme:"Two Adams, Two Kingdoms: The Power of Origin and Identity",
+greek:"Paul's 'two Adams' typology: Typos (type/pattern) in v.14 means a mold or imprint — Adam is the pattern, Christ is the fulfillment. Perisseia (abundance) in v.17 means an overflow, a surplus beyond what is required. Grace in Christ does not merely counterbalance Adam's damage — it infinitely exceeds it. Basileuousin (reign) is present tense: believers reign in life now.",
+cultural:"Adam in Hebrew means humanity — Paul makes a corporate argument, not merely an individual one. Jewish theology developed the concept of corporate solidarity: when the head acts, the members are included. Paul applies this structure to Christ as the new corporate head of a redeemed humanity.",
+crossRefs:["Romans 5:12-21","Genesis 3:1-19","1 Corinthians 15:21-22","Psalm 8:4-6","John 10:10","Ephesians 2:1-6"],
+proverbs:"Proverbs 9 presents a final contrast between Lady Wisdom and Lady Folly — both calling from high places, both inviting people to their tables. V.10 repeats the foundational principle: the fear of the Lord is the beginning of wisdom. Folly's invitation (v.17: 'stolen water is sweet') is the lie that forbidden things satisfy more than legitimate ones.",
+business:"You are not defined by your company's rough season, a failed deal, or a poor decision. In Christ, you reign in life — you do not merely survive it. Lead from abundance thinking, not scarcity. Where are you making decisions from fear or deficit rather than from the surplus of grace?",
+parenting:"Every child carries both the weight of inherited brokenness and the possibility of redemption. Do not reduce a struggling child to their worst patterns. Speak identity over them: 'You are made for more than this. This behaviour is not who you are.'",
+spiritual:"Meditating on being 'in Christ' as the new Adam has profound implications for how you face Monday morning. You are not merely trying harder — you are operating from a new origin point. Read Ephesians 2:1-6 alongside this passage.",
+life:"Every community you are part of has patterns passed down from generation to generation. Which of those patterns are you consciously breaking, and which are you unconsciously perpetuating?",
+journals:["In what areas of my life am I still living as if the old Adam's story defines me — managing sin rather than reigning in life?","Proverbs 9 contrasts wisdom and folly calling from the same hilltop. What voices in my industry or personal life sound similarly attractive but lead in completely opposite directions?"],
+prayer:"Reigning in life, not merely surviving it. Ask God to renew your sense of identity in Christ and to help you lead from abundance rather than deficit.",
+action:"Identify one area where you are operating from scarcity or fear. Write down what leading from the 'abundance of grace' would look like in that specific situation. Take one concrete step this week."},
+
+{day:10,date:"Thursday, April 10, 2026",readings:"Romans 6:1-14 | Proverbs 10",verseRef:"Romans 6:11",
+verseText:"So you also must consider yourselves dead to sin and alive to God in Christ Jesus.",
+theme:"Dead to Sin, Alive to God: The Power of a New Operating System",
+greek:"Logidzesthe (consider/reckon) is the same accounting term from Romans 4 — a calculated, deliberate reckoning of what is theologically true. Baptism (baptidzo) language in vv.3-4 carries the meaning of complete identification — plunged into Christ's death and raised in his resurrection. Nekroi (dead) to sin is past tense and completed. Zōntas (alive) is present and ongoing.",
+cultural:"Roman baptism involved complete immersion — going under and coming up. The visual of drowning and resurrection was visceral and intentional. Paul is saying what happened visibly in the water is a picture of what happened spiritually at conversion: a complete change of status, identity, and allegiance.",
+crossRefs:["Romans 6:1-14","Colossians 3:1-4","Galatians 2:20","1 Peter 2:24","Ezekiel 36:26-27","2 Corinthians 5:17"],
+proverbs:"Proverbs 10 begins Solomon's collection with classic parallelism. V.4: lazy hands make for poverty, diligent hands bring wealth. V.9: whoever walks in integrity walks securely. V.19: when words are many, sin is not absent — restraint in speech is a mark of wisdom. V.22: the blessing of the Lord brings wealth and he adds no trouble to it.",
+business:"'Dead to sin' means old patterns of manipulation, fear-based decisions, and cutting corners have no authority over you — unless you yield to them. Your business does not need a new strategy nearly as much as it needs you to operate from your new nature. Name one 'old self' pattern you keep defaulting to under pressure.",
+parenting:"The baptism language here is about identity change, not just behaviour modification. Parenting that only addresses behaviour without addressing identity produces rule-followers who collapse when rules are not enforced. Speak identity to your children: 'In our family, we are people who...'",
+spiritual:"V.11 is a daily instruction: reckon yourself dead to sin and alive to God. This requires active, deliberate theological thinking every morning. Make 'I am dead to sin and alive to God in Christ' part of your morning declaration this week.",
+life:"The 'new operating system' metaphor: the hardware (your body) is the same, but the software has been completely replaced. Where in daily life — habits, reflexes, patterns of thought — is old software still running? Identify one specific pattern to actively replace.",
+journals:["What 'old self' patterns do I keep defaulting to under stress? What would operating from my new nature look like in those specific moments?","Proverbs 10:19 says when words are many, sin is not absent. Where in my life or business do I need to speak less and listen more?"],
+prayer:"Living from the new nature. Ask God to help you actively reckon on who you now are in Christ, especially in moments of temptation and pressure.",
+action:"Write 'I am dead to sin and alive to God in Christ Jesus' (Romans 6:11) on a card. Put it where you will see it every morning this week. Read it aloud each day."},
+
+{day:11,date:"Friday, April 11, 2026",readings:"Romans 6:15-23 | Proverbs 11",verseRef:"Romans 6:16",
+verseText:"Do you not know that if you present yourselves to anyone as obedient slaves, you are slaves of the one whom you obey, either of sin, which leads to death, or of obedience, which leads to righteousness?",
+theme:"Slavery and Freedom: You Will Serve Something — Choose Wisely",
+greek:"Paul uses doulos (slave) language deliberately. Paristanete (present/yield) means to place at someone's disposal as a resource. Hupakoe (obedience) means to listen under, to subordinate your hearing to a voice. Whatever you listen to most deeply, you are already serving.",
+cultural:"Slavery in the Roman world was ubiquitous — perhaps 30-40% of Rome's population were slaves. Paul's slave metaphor was concrete and visceral. Interestingly, many Roman slaves were educated professionals with legitimate social standing. The metaphor's power lay in absolute loyalty and belonging to a master.",
+crossRefs:["Romans 6:15-23","John 8:34-36","Matthew 6:24","Galatians 5:1","2 Peter 2:19","Joshua 24:15"],
+proverbs:"Proverbs 11:1: dishonest scales are an abomination to the Lord — business integrity is a theological matter. V.14: in an abundance of counsellors there is safety — build advisory structures deliberately. V.24-25: one who gives freely gains more, one who withholds tends toward poverty — the generous soul will be enriched. This works against every scarcity-based business instinct.",
+business:"Every business culture is serving something — growth at any cost, customer excellence, personal enrichment, or kingdom impact. The question is not whether your company has a master but which master it obeys. What does your company's actual behaviour (not stated values) reveal about what it truly serves?",
+parenting:"Children will serve something — peer approval, screens, achievement, or God. They will not default to the right master; they need to be deliberately shaped. What are you intentionally offering your children as an alternative to the dominant cultural masters competing for their loyalty?",
+spiritual:"What you listen to most deeply is what you serve. Audit your input this week: what voices, content, and conversations are shaping your thinking more than scripture? This is not legalism — it is a practical question about who is actually discipling you.",
+life:"V.25: the generous soul will be enriched. Generosity in time, knowledge, attention, and money breaks the power of scarcity thinking in every area of life. Who in your life needs your generous attention this week?",
+journals:["What does my actual daily schedule and spending reveal about what I am truly serving? Is it aligned with what I say I serve?","Proverbs 11:14 says safety comes from many counsellors. Who are my actual counsellors right now, and are they qualified to speak into the areas I most need guidance?"],
+prayer:"Wholehearted surrender to the right master. Ask God to reveal where you are divided in your allegiance and to strengthen your resolve to serve him fully.",
+action:"Conduct a one-week media and input audit. List the top 5 voices most shaping your thinking right now. Evaluate whether they are moving you toward or away from who you want to be."},
+
+{day:12,date:"Saturday, April 12, 2026",readings:"Romans 7:1-13 | Proverbs 12",verseRef:"Romans 7:6",
+verseText:"But now we are released from the law, having died to that which held us captive, so that we serve in the new way of the Spirit and not in the old way of the written code.",
+theme:"The Law as Diagnosis: Why Rules Alone Cannot Produce Change",
+greek:"Paul makes a startling claim: the law actually aroused sinful passions (v.5). Paroxuno (arouse/stir up) implies that prohibition intensifies desire. This is not a flaw in the law but a revelation of the depth of human resistance. The law is holy (v.12). Kainotes (newness) in 'new way of the Spirit' is newness in kind, not just in time.",
+cultural:"Torah was Israel's supreme gift and pride. Paul's argument that the law was a temporary custodian (paidagogos — the slave who walked children to school) was not a demotion but a clarification of its purpose. It was never designed to save — it was designed to diagnose and to point toward the Saviour.",
+crossRefs:["Romans 7:1-13","Galatians 3:19-25","2 Corinthians 3:6-11","Hebrews 10:1-4","Psalm 19:7-11","Romans 3:20"],
+proverbs:"Proverbs 12:1: whoever loves discipline loves knowledge; whoever hates correction is stupid — the Hebrew baar means brutish, animal-like. V.17-18: reckless words pierce like a sword. V.25: anxiety weighs down the heart but a kind word cheers it up. Leaders who are stingy with encouragement are leaving enormous motivational capital on the table.",
+business:"Rules-based management produces minimal compliance, not engagement. You cannot legislate excellence — you must cultivate the conditions for intrinsic motivation. Review your management approach: are you primarily adding rules and penalties, or building culture that makes people want to do the right thing?",
+parenting:"The more you say 'don't touch that,' the more it gets touched. Rules without relationship produce rebellion. Ask yourself today: is my parenting primarily rules-based or relationship-based? How can you shift one interaction this week from rule enforcement to genuine connection?",
+spiritual:"The 'new way of the Spirit' is not lawlessness — it is a higher standard written on the heart. The question shifts from 'what am I required to do?' to 'what does love require here?' Where are you still operating from minimum compliance in your spiritual life?",
+life:"In personal habits — health, finances, time management — rules without internal motivation always fail eventually. What is the deep 'why' behind one discipline you are trying to build? Connecting to intrinsic motivation is more sustainable than rule enforcement.",
+journals:["In what area of my leadership or parenting am I relying primarily on rules and penalties rather than building genuine culture and relationship?","Proverbs 12:25 says a kind word cheers the heart. Who in my life is carrying a heavy heart right now who needs one genuinely kind word from me today?"],
+prayer:"Living in the new way of the Spirit, not the old way of written codes. Ask for the Spirit's direction in specific situations where you tend toward rule-following rather than love-leading.",
+action:"Identify one management or parenting situation where you have been primarily rule-enforcing. This week, have one conversation in that relationship that focuses entirely on connection and understanding rather than correction."},
+
+{day:13,date:"Sunday, April 13, 2026",readings:"Romans 7:14-25 | Proverbs 13",verseRef:"Romans 7:24-25",
+verseText:"Wretched man that I am! Who will deliver me from this body of death? Thanks be to God through Jesus Christ our Lord!",
+theme:"The War Within: Paul's Honest Account of the Internal Struggle",
+greek:"Talaiporos (wretched) is a rare, strong word — deeply felt misery. The 'body of death' (soma tou thanatou) may reference a Roman punishment where a corpse was chained to a living person. Paul describes sin as that unbearable dead weight. The present tense verbs throughout suggest an ongoing tension even for the apostle.",
+cultural:"The Stoic philosopher Epictetus and the Roman poet Ovid both describe a similar internal war — 'I see better and approve it, yet I follow the worse.' Paul is not alone in this diagnosis. His solution, however, is unique: not self-mastery or philosophy but deliverance through Jesus Christ.",
+crossRefs:["Romans 7:14-25","Galatians 5:17","Psalm 51:1-5","1 John 1:8-10","Philippians 3:12-14","James 4:1-2"],
+proverbs:"Proverbs 13:3: those who guard their mouths preserve their lives. V.10: where there is strife, there is pride — every unnecessary conflict has ego at its root. V.12: hope deferred makes the heart sick, but a desire fulfilled is a tree of life. V.20: walk with the wise and become wise, associate with fools and get in trouble. Your closest associations are your most powerful developmental environment.",
+business:"The gap between knowing the right thing and actually doing it is real in business leadership too. The solution is not more self-discipline alone — it is accountability structures, the right team, and honest confession when you fall short. Who holds you accountable to your stated values in business decisions?",
+parenting:"Paul's honesty here gives you permission to be honest with your children about your own struggle without catastrophising it. Modelling honest self-awareness ('I know I should have been more patient, and I wasn't') teaches children that character is built through honest acknowledgment, not denial.",
+spiritual:"The cry of v.24 is the prayer of a person at the end of their own resources — and it is the doorway into the liberation of chapter 8. If you are at the end of yourself today, that is precisely where the answer begins.",
+life:"Who are the five people you spend the most time with? Honestly evaluate what each relationship is producing in you. Proximity is discipleship.",
+journals:["What is the specific area where I most consistently know the right thing and yet do something different? What structures have I put in place to address this honestly?","Proverbs 13:20 says your closest associations determine your direction. Am I intentionally cultivating proximity to people wiser than me in every key area of my life?"],
+prayer:"Honesty with God about the internal struggle. Pray the prayer of v.24 literally, then receive the answer of v.25. Let both be real in your experience today.",
+action:"Identify one accountability gap in your life — an area where you operate without honest external input. This week, invite one trusted person into that area specifically."},
+
+{day:14,date:"Monday, April 14, 2026",readings:"Romans 8:1-17 | Proverbs 14",verseRef:"Romans 8:1",
+verseText:"There is therefore now no condemnation for those who are in Christ Jesus.",
+theme:"No Condemnation: Living from the Spirit in Every Domain of Life",
+greek:"Katakrima (condemnation) is a legal term — not guilt feelings but an actual verdict against you. The verdict has been reversed. Nyn (now) is emphatic — right now, in this present moment, no condemnation exists. The law of the Spirit of life (nomos tou pneumatos tes zoes) in v.2 has set you free from the law of sin and death.",
+cultural:"For a Roman citizen, having a legal verdict reversed was transformative — it restored social standing, property rights, and civic participation. Paul's 'no condemnation' verdict is not merely emotional relief; it is a comprehensive legal and relational restoration.",
+crossRefs:["Romans 8:1-17","John 3:17-18","Psalm 103:10-12","Isaiah 54:17","Hebrews 4:14-16","Zephaniah 3:17"],
+proverbs:"Proverbs 14:1: the wise woman builds her house, but with her own hands the foolish one tears hers down. V.12: there is a way that appears right to a man, but in the end it leads to death. V.23: all hard work brings profit, but mere talk leads only to poverty. V.29: whoever is patient has great understanding; a quick-tempered person displays folly.",
+business:"'No condemnation' means you do not have to lead from guilt or prove your worth through performance. A leader freed from the need to self-justify makes cleaner decisions, delegates more freely, and responds to failure more constructively. Where is guilt or fear of failure currently distorting your business decisions?",
+parenting:"The home environment you create is either being built or being torn down by your daily choices. What is one thing you are currently doing that is building your family's culture, and one thing that is subtly tearing it down?",
+spiritual:"The mind set on the Spirit is life and peace (v.6). This is not an automatic default — it is a deliberate orientation. Notice what your mind defaults to in unoccupied moments. What spiritual practice would most help you reorient toward the Spirit?",
+life:"Verse 15 says you have received a Spirit of adoption by which you cry 'Abba, Father.' This relational access is not earned by performance. In every area of life where you feel you must earn your place, this truth is your anchor.",
+journals:["Where in my life am I still living under condemnation — guilt, shame, or the constant need to prove myself? How would 'no condemnation' change my posture in that specific area?","Proverbs 14:12 says some paths feel right but lead to death. What path in my current business or life decisions feels right but might need closer examination?"],
+prayer:"Receiving no condemnation as a present-tense reality. Ask God to help you lead, parent, and live from the full freedom of the verdict declared over you.",
+action:"Write down one area where you are operating under self-condemnation or guilt. Write Romans 8:1 over it. Then take one specific action this week from freedom rather than from fear or guilt."},
+
+{day:15,date:"Tuesday, April 15, 2026",readings:"Romans 8:18-39 | Proverbs 15",verseRef:"Romans 8:38-39",
+verseText:"For I am sure that neither death nor life, nor angels nor rulers, nor things present nor things to come, nor powers, nor height nor depth, nor anything else in all creation, will be able to separate us from the love of God in Christ Jesus our Lord.",
+theme:"Groaning and Glory: The Unbreakable Hope That Carries Us Through",
+greek:"Paul uses three 'groanings': creation groans (v.22), believers groan (v.23), and the Spirit groans (v.26). Stenagmos (groaning) suggests something under pressure reaching for something not yet received. Hyperentunchano (intercedes for us) is a compound word meaning to fall in with someone in their need and carry it on their behalf.",
+cultural:"The hope of bodily resurrection and creation renewal in Paul's Jewish worldview was not a vague spiritual afterlife but the concrete transformation of the physical world. This was deeply countercultural to Greco-Roman philosophy, which viewed matter as inferior. Paul's vision gives material life enormous dignity.",
+crossRefs:["Romans 8:18-39","Isaiah 40:31","Psalm 46:1-3","John 16:33","Revelation 21:1-5","2 Corinthians 4:16-18"],
+proverbs:"Proverbs 15:1: a gentle answer turns away wrath — conflict management in one sentence. V.3: the eyes of the Lord are everywhere. V.16-17: better a little with fear of the Lord than great wealth with turmoil; better a meal of vegetables where there is love than a fattened calf with hatred. Quality of relationships matters infinitely more than scale of operation.",
+business:"'Nothing shall separate us from the love of God' means your ultimate security is not in your company's performance, your bank balance, or your reputation. The most dangerous business leaders are those whose identity depends on the business succeeding. Build from bedrock, not from performance anxiety.",
+parenting:"The Spirit intercedes for us when we do not know how to pray (v.26). This is extraordinary comfort for parents who feel completely out of their depth. Bring your parenting needs to God even — especially — when you do not know what to ask for.",
+spiritual:"All things work together for good (v.28) — God is a master integrator of painful and joyful threads. Look back at one painful season of your life and name one thing that came out of it you could not have received any other way.",
+life:"The comprehensive list of v.38-39 is meant to exhaust every conceivable threat. Make it personal: substitute the specific fears and losses in your own life. Nothing in that list can separate you. Live from that reality today.",
+journals:["What is currently making me feel most insecure or threatened — in business, family, or personally? How does Romans 8:38-39 speak directly to that specific fear?","Proverbs 15:16-17 values relational peace over material abundance. Where in my current life am I sacrificing relationships for achievement? Is it worth it?"],
+prayer:"Unshakeable security in God's love. Pray specifically over the fears in your life, naming each one and releasing it against the truth of vv.38-39.",
+action:"Write your personal version of Romans 8:38-39 — replacing the list with the specific fears and circumstances of your actual life. Read it aloud as a daily declaration this week."},
+
+{day:16,date:"Wednesday, April 16, 2026",readings:"Romans 9:1-29 | Proverbs 16",verseRef:"Romans 9:20-21",
+verseText:"But who are you, O man, to answer back to God? Will what is molded say to its molder, 'Why have you made me like this?' Has the potter no right over the clay?",
+theme:"God's Sovereignty: Resting in the Potter's Authority",
+greek:"Paul's anguish in vv.1-3 is genuine and stunning — he says he could wish himself 'cut off from Christ' for the sake of his kinsmen. Anathema is the strongest possible term of separation. The potter (keramos) metaphor draws directly from Jeremiah 18 — God shapes and reshapes, and the clay's role is responsiveness, not resistance.",
+cultural:"The election language in this chapter was the most inflammatory in Romans for Jewish readers. Paul essentially argues that belonging to physical Israel does not automatically include you in the covenant promises — God's election is sovereign and cannot be reduced to ethnicity.",
+crossRefs:["Romans 9:1-29","Jeremiah 18:1-6","Isaiah 45:9-10","Exodus 33:19","Malachi 1:2-3","Ephesians 1:4-6"],
+proverbs:"Proverbs 16:1: the plans of the heart belong to man, but the answer of the tongue is from the Lord. V.3: commit to the Lord whatever you do and your plans will succeed. V.9: the heart of man plans his way, but the Lord establishes his steps. V.18: pride goes before destruction — specifically about leadership hubris.",
+business:"The potter metaphor is profoundly releasing for leaders who need to control outcomes. You plan (Proverbs 16:9), execute, steward — but you do not control. The gap between your plan and the outcome is the space where God works. Where are you gripping outcomes so tightly that you cannot receive what God is actually doing?",
+parenting:"Proverbs 16:9 is one of the most practically important verses for parents: plan well, execute faithfully, release outcomes. You cannot ultimately control who your child becomes. Your role is faithful, loving influence. Let go of one expectation you are gripping too tightly.",
+spiritual:"Resting in God's sovereignty is the active posture of a person who has deeply considered who God is and concluded he can be trusted. What is the one thing in your life right now where you are struggling to trust God's sovereign hand? Name it in prayer today.",
+life:"V.18: pride goes before destruction. Where is pride currently making you overconfident in an area that needs more humility and care?",
+journals:["Where in my business or life am I arguing with the Potter — resisting how God has shaped me or where he has placed me? What would submission to his design look like in that area?","Proverbs 16:18 warns against pride before a fall. Where am I most overconfident right now, and what would appropriate humility look like?"],
+prayer:"Resting in God's sovereignty. Surrender one specific outcome you have been trying to control, and trust the Potter with the clay.",
+action:"Identify one area of your business or life where you need to release the outcome to God. Write it down, pray it specifically, and then take one practical step of faithful action while releasing the result."},
+
+{day:17,date:"Thursday, April 17, 2026",readings:"Romans 9:30-10:21 | Proverbs 17",verseRef:"Romans 10:9",
+verseText:"...if you confess with your mouth that Jesus is Lord and believe in your heart that God raised him from the dead, you will be saved.",
+theme:"Righteousness by Faith: How the Gospel Levels Every Playing Field",
+greek:"The famous confession of Romans 10:9 has two components: stoma (mouth) and kardia (heart) — external declaration and internal conviction. Kurios (Lord) was the Greek term for Caesar and for the divine name YHWH in the Septuagint — to declare Jesus as Kurios was to simultaneously dethrone every other lord. Zelos (zeal) without epignosis (knowledge) in v.2 is one of the most devastating diagnoses in scripture.",
+cultural:"Israel stumbled over the 'stumbling stone' (v.32-33) — they sought righteousness through zealous law-keeping and missed the righteousness that comes through faith. Religious sincerity is not the same as truth.",
+crossRefs:["Romans 9:30-10:21","Isaiah 28:16","Isaiah 52:7","Joel 2:32","Acts 2:21","Philippians 2:9-11","John 14:6"],
+proverbs:"Proverbs 17:1: better a dry crust with peace than a house full of feasting with strife. V.9: whoever covers an offence promotes love, but whoever repeats a matter separates close friends. V.14: starting a quarrel is like breaching a dam. V.17: a friend loves at all times, and a brother is born for adversity.",
+business:"'Zeal without knowledge' is one of the most dangerous profiles in business — the enthusiastic person who is confidently, energetically wrong. Before scaling effort or doubling down on a direction, ask: do I have accurate knowledge, or just passionate conviction? Who is giving you honest intelligence?",
+parenting:"The decisions you make today about how you raise your children will reverberate into your grandchildren's lives. You are not just parenting one generation — you are shaping a lineage. What one value do you most want to transmit across generations?",
+spiritual:"The accessibility of salvation in v.13 — 'everyone who calls' — is the gospel's most radical democratic statement. There is no background, ethnicity, education, or achievement that qualifies or disqualifies. Let this simplicity reset your understanding of who belongs at the table of grace.",
+life:"Proverbs 17:17: a friend loves at all times. Who in your life has loved you in the worst times? Have you adequately honoured and reciprocated that friendship? This week, reach out to one person who stood with you in a hard season.",
+journals:["Where in my life am I operating with zeal but potentially without accurate knowledge? Who can give me honest intelligence in that area?","Proverbs 17:9 says covering an offence promotes love. Is there an offence I am holding and repeatedly rehearsing that is separating me from someone I value?"],
+prayer:"Clarity where you have zeal, and zeal where you have clarity. Ask God to align your passion with accurate knowledge.",
+action:"Identify one area where you have great passion but may lack accurate knowledge. This week, spend 2 hours specifically acquiring better intelligence — through reading, research, or consulting an expert."},
+
+{day:18,date:"Friday, April 18, 2026",readings:"Romans 11:1-24 | Proverbs 18",verseRef:"Romans 11:5",
+verseText:"So too at the present time there is a remnant, chosen by grace.",
+theme:"The Remnant Principle: Faithfulness Hidden in Apparent Failure",
+greek:"Leimma (remnant) is what is left after reduction — a smaller portion representing the whole. The Hebrew shear carries the theological weight of preserved continuity through catastrophe. God has never been without a people — even when Elijah thought he was alone, 7,000 had not bowed to Baal.",
+cultural:"Paul's olive tree metaphor would have been immediately understood in the Mediterranean agricultural context. Grafting wild branches into a cultivated olive tree was practised in reverse to the natural process — Paul's Gentile readers would recognise that being grafted in 'contrary to nature' (v.24) was an act of extraordinary grace, not natural entitlement.",
+crossRefs:["Romans 11:1-24","1 Kings 19:14-18","Isaiah 10:20-22","Ezekiel 37:1-14","Zechariah 8:11-12","Jeremiah 23:3"],
+proverbs:"Proverbs 18:2: fools have no interest in understanding; they only want to air their own opinions. V.10: the name of the Lord is a strong tower — the righteous run to it and are safe. V.13: to answer before listening is both foolish and shameful. V.24: one who has unreliable friends soon comes to ruin, but there is a friend who sticks closer than a brother.",
+business:"The remnant principle: God preserves what is genuinely faithful even when the visible landscape looks like failure. Do not measure faithfulness by current visibility or apparent success. The question is not 'is this working?' but 'is this faithful?' Where are you tempted to abandon something faithful because it is not yet visible?",
+parenting:"There may be seasons when you cannot see the fruit of faithful parenting. The seeds planted in quiet, daily faithfulness — prayers said, values modelled, presence given — are being preserved even when the evidence is unclear. Do not despise the day of small things in your children's development.",
+spiritual:"Elijah thought he was the only one left — and God revealed 7,000 he could not see. When you feel isolated in your faith or convictions, the unseen remnant is larger than your perception. Ask God to show you who else is faithful in your sphere of life.",
+life:"V.10: the name of the Lord is a strong tower. In every area of life — health crises, financial threats, relational breaks — the instinct is to run to visible resources. Train yourself to run first to the strong tower, then deploy your resources from a place of security rather than panic.",
+journals:["Where in my business or life am I tempted to abandon something faithful because it is not producing visible results yet? What would it mean to stay with it?","Proverbs 18:13 says answering before listening is shameful. In which key relationship or business context do I most need to improve my listening before responding?"],
+prayer:"Faithfulness in hiddenness. Ask God for the endurance to stay faithful in what he has called you to, even when the results are invisible.",
+action:"Identify one area where you have been faithful but unseen. Write a short paragraph about why it matters and why you will continue. Let this be your covenant with yourself and God."},
+
+{day:19,date:"Saturday, April 19, 2026",readings:"Romans 11:25-36 | Proverbs 19",verseRef:"Romans 11:33",
+verseText:"Oh, the depth of the riches and wisdom and knowledge of God! How unsearchable are his judgments and how inscrutable his ways!",
+theme:"The Depth of God's Wisdom: Worship as the Response to Incomprehensibility",
+greek:"Paul moves from argument to doxology. Bathos (depth) is used for oceanic, unfathomable depth. Anexerauneta (unsearchable) literally means 'cannot be tracked by investigation.' Anexichniastoi (inscrutable) means 'no footprints to follow' — there is no trail back to God's reasoning that you can trace. This is not anti-intellectual; it is the appropriate posture of a very large intellect at the boundary of what can be known.",
+cultural:"Paul's doxology in vv.33-36 draws from Job 41:11 and Isaiah 40:13 — two of the most powerful divine speeches in scripture. This is Paul as Jewish scholar culminating three dense chapters with worshipful surrender to the God who will not be reduced to human logic.",
+crossRefs:["Romans 11:25-36","Job 38:1-5","Isaiah 40:13-14","Psalm 139:1-6","Ecclesiastes 11:5","1 Corinthians 2:16"],
+proverbs:"Proverbs 19:2: desire without knowledge is not good — hasty feet miss the way. V.11: a person's wisdom yields patience; it is to one's glory to overlook an offence. V.17: whoever is kind to the poor lends to the Lord, and he will reward them. V.21: many are the plans in a person's heart, but it is the Lord's purpose that prevails.",
+business:"The incomprehensibility of God's ways is not a theological problem — it is the source of entrepreneurial humility. The wisest leaders hold their strategic convictions firmly and their certainty about outcomes loosely. Build plans, commit to directions, but hold results with open hands.",
+parenting:"There will be moments in parenting where you genuinely do not know what to do — and that is the right moment to fall to your knees rather than to pretend confidence. Modelling appropriate uncertainty before God is one of the most important things you can show your children.",
+spiritual:"Paul's doxology is the natural conclusion of three chapters of dense theology. Have you recently moved from thinking about God to worshipping him? Today, let the incomprehensibility of God be a prompt for worship rather than frustration.",
+life:"V.21: many plans, but the Lord's purpose prevails. This is not a call to stop planning but to plan with an open hand and a submitted heart. Where in your current plans do you need to add more intentional surrender to God's overriding purpose?",
+journals:["Where in my life am I most frustrated by God's apparent silence or incomprehensible ways? Can I move from frustration to the doxology of v.33 today?","Proverbs 19:11 says wisdom yields patience and overlooking offence brings glory. What offence am I carrying that wisdom would have me overlook?"],
+prayer:"Worship in the face of incomprehensibility. Pray Paul's doxology (vv.33-36) aloud today as your own prayer.",
+action:"Set aside 15 minutes today purely for worship — no requests, no intercession, no journaling. Just acknowledge who God is. Use Romans 11:33-36 as your starting point."},
+
+{day:20,date:"Sunday, April 20, 2026",readings:"Romans 12:1-8 | Proverbs 20",verseRef:"Romans 12:2",
+verseText:"Do not be conformed to this world, but be transformed by the renewal of your mind, that by testing you may discern what is the will of God, what is good and acceptable and perfect.",
+theme:"Living Sacrifices: Worship That Transforms Every Sphere of Life",
+greek:"Paul's 'therefore' (oun) in v.1 connects chapters 1-11 to the practical instructions. Thusia zōsa (living sacrifice) is a paradox — sacrifices were killed. Suschematidzo (conformed) means to be pressed into a mould from outside. Metamorphoo (transformed) — where we get metamorphosis — is change from the inside. The mind (nous) is the battleground.",
+cultural:"Animal sacrifice was the universal religious language of the ancient world. Paul commandeers the entire sacrificial system and relocates it to daily embodied life. Your Monday morning is as sacred as any temple ceremony. This was a radical democratisation of what worship meant.",
+crossRefs:["Romans 12:1-8","Leviticus 1:3","1 Corinthians 6:19-20","Philippians 4:8","Psalm 51:17","Hebrews 13:15-16"],
+proverbs:"Proverbs 20:1: wine is a mocker — whoever is led astray by it is not wise. V.5: the purposes of a person's heart are like deep water, but one who has insight draws them out — great leadership is the art of asking questions that surface what is already present in others. V.7: the righteous lead blameless lives; blessed are their children after them.",
+business:"The renewal of the mind is the most important business transformation available to you — more than strategy, systems, or funding. Your business is a projection of how you think. What are you currently doing to systematically renew your mind — not just acquire information, but genuinely change thinking patterns?",
+parenting:"V.7: the righteous lead blameless lives and their children are blessed after them. Your integrity today is literally a deposit into your children's future. What aspect of your character, if not addressed, would you least want your children to inherit?",
+spiritual:"The renewal of the mind is an ongoing process — present tense, continuous action. It requires intentional input (scripture, worship, community) and intentional output (action, obedience, practice). What is currently your primary mechanism for genuine mind renewal, distinct from mere information intake?",
+life:"'Do not be conformed to this world' applies to the world's definitions of success, beauty, worth, and purpose. What cultural mould are you currently being pressed into without noticing? Identify one area where the world's default is shaping your thinking more than the gospel.",
+journals:["What is the most significant 'pattern of this world' that I am currently conforming to — in my business, family, or personal life — that I need to actively resist?","Proverbs 20:5 says a person of insight draws out the deep purposes in another's heart. Who in my life has done this for me? How can I do this more intentionally for others?"],
+prayer:"A renewed mind. Ask God to show you one specific area where your thinking is still being shaped by the world's mould rather than the gospel's transformation.",
+action:"Choose one area of your thinking to actively renew this week. Identify a scripture that directly challenges the world's default in that area. Memorise it and recite it each morning."},
+
+{day:21,date:"Monday, April 21, 2026",readings:"Romans 12:9-21 | Proverbs 21",verseRef:"Romans 12:21",
+verseText:"Do not be overcome by evil, but overcome evil with good.",
+theme:"Love in Action: The Practical Ethics of Kingdom Community",
+greek:"Agape in v.9 must be anypokritos (without hypocrisy, without a mask). The Greek theatrical term for actor is hypokrites — love that performs is theatrics; genuine love has no mask. Verses 9-21 are rapid-fire imperatives in Greek present tense. Nikao (overcome) in v.21 is the same root as Nike — to conquer, to achieve decisive victory.",
+cultural:"Paul's instruction in v.20 to 'heap burning coals on his head' draws from Proverbs 25:21-22. Most scholars understand 'burning coals' as the shame and conviction produced in an enemy by unexpected kindness — a genuine act that produces contrition. In Egyptian ritual, carrying coals on the head was a sign of repentance.",
+crossRefs:["Romans 12:9-21","Matthew 5:43-48","Proverbs 25:21-22","1 Corinthians 13:4-7","Leviticus 19:18","Luke 6:27-36"],
+proverbs:"Proverbs 21:2: all a person's ways seem right to them, but the Lord weighs the heart. V.5: the plans of the diligent lead to profit as surely as haste leads to poverty. V.13: whoever shuts their ears to the cry of the poor will also cry out and not be answered. V.20: in the house of the wise are stores of choice food and oil — financial wisdom includes intentional reserve.",
+business:"Overcoming evil with good is not naive passivity — it is strategic moral leadership. When a competitor behaves badly, a supplier lets you down, or an employee betrays trust, your response shapes your culture far more than any policy document. How you respond to betrayal and injustice tells your team everything about your actual values.",
+parenting:"'Love without hypocrisy' (v.9) is the parenting standard children are most equipped to detect violations of. Children have an extraordinary sensitivity to performed love versus genuine love. The most powerful parenting question you can ask yourself today: is my love for my children genuinely maskless?",
+spiritual:"The rapid-fire imperatives of vv.9-21 are not a checklist but a portrait of a community transformed by the gospel. Read them slowly as a self-examination: which mark of genuine love is most present in your relationships? Which is most absent?",
+life:"V.21: overcome evil with good. This is the principle that breaks cycles of retaliation in every sphere — family conflicts, neighbourhood disputes, difficult friendships. Where are you currently in a cycle of reciprocal harm that you have the power to interrupt with unexpected goodness?",
+journals:["Where in my life am I currently 'performing' love rather than genuinely giving it? What would maskless love look like in that specific relationship?","Proverbs 21:5 contrasts diligent planning with hasty reaction. Where in my business am I most prone to reactive urgency rather than deliberate planning?"],
+prayer:"Genuine, maskless love in every relationship. Ask God to show you where your love has been performance and to give you the grace for authenticity.",
+action:"Identify one person toward whom you feel genuine ill-will or resentment. Choose one specific act of unexpected goodness toward them this week. Do it without announcement."},
+
+{day:22,date:"Tuesday, April 22, 2026",readings:"Romans 13:1-14 | Proverbs 22",verseRef:"Romans 13:12",
+verseText:"The night is far gone; the day is at hand. So then let us cast off the works of darkness and put on the armor of light.",
+theme:"Governing Structures, Social Responsibility, and Waking Up to the Day",
+greek:"Paul's instruction to submit to governing authorities (v.1) uses hupotasso — to arrange yourself under, a military term for voluntary placement under a command structure. This is not blind obedience but the recognition that ordered society requires structured authority. Agape (love) in v.10 fulfils the entire law — pleroma (fullness/completion) of the law is not its abolition but its embodiment.",
+cultural:"Paul writes under Nero's early reign (AD 57) when the empire was relatively stable. Roman Christians paying taxes and honouring Caesar was both practically wise and theologically grounded. This passage must be read alongside Acts 5:29 and Revelation 13 to avoid blind statism.",
+crossRefs:["Romans 13:1-14","Acts 5:29","1 Peter 2:13-17","Matthew 22:21","Daniel 2:21","Revelation 13:1-10"],
+proverbs:"Proverbs 22:1: a good name is more desirable than great riches — reputation is the most valuable long-term business asset. V.6: train up a child in the way he should go — the Hebrew 'in his way' (al pi darko) may mean according to his particular bent or gifting. V.7: the rich rule over the poor and the borrower is slave to the lender — financial freedom is a leadership liberation issue.",
+business:"Proverbs 22:1 places reputation above net worth. Your business reputation is being built every day in every interaction. Audit your business's reputation in one specific community: what do your employees actually say about working for you?",
+parenting:"Proverbs 22:6 — training a child in 'their way' suggests individual attention to each child's unique wiring. What is uniquely true of each of your children's bent, gifting, and learning style? How are you shaping your approach to each one individually?",
+spiritual:"V.12: 'the day is at hand' — this is an urgency text. Is there a spiritual discipline, a step of obedience, or a conversation you have been delaying that the urgency of 'the day is at hand' should prompt you to do now?",
+life:"V.7: the borrower is slave to the lender. Financial debt is a freedom issue, not just a maths problem. If you are carrying significant personal debt, make a plan this week — even a small first step — toward freedom.",
+journals:["Proverbs 22:1 values a good name above great riches. If I asked people who interact with my business to describe my reputation in one sentence, what would they say? Is that what I want?","Romans 13:12 says the night is far gone and the day is at hand. What is one thing I have been putting off that this urgency should move me to act on now?"],
+prayer:"Living as a child of the day — awake, alert, and responsible. Ask God to heighten your sense of sacred urgency in what you have been called to do.",
+action:"Ask one person who works closely with you for 3 words that describe working with you. Listen without defending. Write down what you hear."},
+
+{day:23,date:"Wednesday, April 23, 2026",readings:"Romans 14:1-23 | Proverbs 23",verseRef:"Romans 14:19",
+verseText:"So then let us pursue what makes for peace and for mutual upbuilding.",
+theme:"Strong and Weak: The Ethics of Convictions in Community",
+greek:"The strong (dunatos) have robust theological understanding and freedom. The weak (asthenes) have fragile consciences. Paul tells the strong to accommodate the weak, not the other way around. Oikodome (upbuilding/edification) is a construction metaphor — every interaction either builds or demolishes.",
+cultural:"The conflict over meat sacrificed to idols was acute in Rome. The issue was not who was theologically right but whether theological correctness was exercised in a way that destroyed fellowship.",
+crossRefs:["Romans 14:1-23","1 Corinthians 8:1-13","Matthew 18:7","Galatians 5:13","1 Corinthians 10:23","Philippians 4:5"],
+proverbs:"Proverbs 23:4-5: do not wear yourself out to get rich; be wise enough to restrain yourself. V.7: as he thinks in his heart, so is he — the internal world is the real world. V.17-18: do not let your heart envy sinners but always be in the fear of the Lord, for there is surely a future hope.",
+business:"The strong/weak dynamic appears in every team: experienced operators and newer team members, risk-takers and risk-avoiders. Building culture where both can coexist requires the strong to use their freedom in ways that do not demolish the weak. Where are you using your authority in ways that might be crushing less experienced team members?",
+parenting:"V.7: as he thinks in his heart, so is he. You are not primarily shaping your child's behaviour — you are shaping their inner narrative. What story is your child telling themselves about who they are? Is that the story you want them to carry?",
+spiritual:"The principle of v.19 — pursue peace and upbuilding in every interaction — is a profound daily standard. Before speaking in a meeting, a conflict, or a conversation, ask: will this build or demolish? This is not the same as avoiding hard truth; it is delivering all truth as construction material.",
+life:"Proverbs 23:4-5: do not wear yourself out to get rich. Financial ambition that consumes you eventually destroys the very life you are trying to build for. Take stock of your pace: are you building a life, or building a business at the cost of a life?",
+journals:["Where in my team, family, or community am I using my freedom or strength in ways that are inadvertently crushing or marginalising those who are less strong?","Proverbs 23:7 says as a person thinks in their heart, so they are. What is the core story I am telling myself about myself right now? Is it aligned with what God says about me?"],
+prayer:"Wisdom to use strength for upbuilding rather than self-assertion. Ask God to make you more aware of the impact of your presence and words on those around you.",
+action:"In your next team meeting or family interaction, ask at least 2 questions and make no more than 1 strong assertion. Practice the discipline of building through inquiry rather than declaration."},
+
+{day:24,date:"Thursday, April 24, 2026",readings:"Romans 15:1-13 | Proverbs 24",verseRef:"Romans 15:5-6",
+verseText:"May the God of endurance and encouragement grant you to live in such harmony with one another, in accord with Christ Jesus, that together you may with one voice glorify the God and Father of our Lord Jesus Christ.",
+theme:"The God of Endurance and Encouragement: Bearing One Another's Weight",
+greek:"Paul calls God the 'God of hupomone (endurance) and paraklesis (encouragement)' — two of the most important pastoral words in the NT. Paraklesis (from parakalo — to call alongside) is the same root as Paraclete, the Holy Spirit. Opheilō (we who are strong are obligated) in v.1 is a debt term — the strong owe the weak their support. It is not optional generosity; it is a moral debt.",
+cultural:"Paul quotes extensively from the Psalms and Isaiah in vv.9-12 to demonstrate that the inclusion of Gentiles was always God's plan. The universality of praise in these citations — 'all peoples,' 'all Gentiles' — was not a Plan B after Israel's rejection but the original design.",
+crossRefs:["Romans 15:1-13","Psalm 18:49","Psalm 117:1","Galatians 6:2","2 Corinthians 1:3-4","Isaiah 11:1-10"],
+proverbs:"Proverbs 24:3-4: by wisdom a house is built, and through understanding it is established; through knowledge its rooms are filled with rare and beautiful treasures. V.10: if you falter in a time of trouble, how small is your strength — crisis reveals real depth of character. V.16: though the righteous fall seven times, they rise again.",
+business:"'Bearing the weaknesses of those without strength' (v.1) is a leadership mandate. The strongest people in an organisation carry the most — not just more work, but the weight of developing others. Where are you most needed as a carrier right now, and are you actually showing up in that capacity?",
+parenting:"Proverbs 24:16: though the righteous fall seven times, they rise again. Model this truth for your children by narrating your own resilience. When you fail, let them hear you say: 'I fell. I am getting up. Here is what I am going to do differently.' Resilience is a learned pattern.",
+spiritual:"The 'God of endurance and encouragement' is an extraordinary title. God is not a distant evaluator — he is the one who shows up alongside you when the load is heaviest. In your current hardest season, have you actually received his paraklesis? Open your hands to receive it today.",
+life:"Proverbs 24:27: put your outdoor work in order first; then build your house. This is sequencing wisdom — attend to your primary responsibilities before building secondary ones. Is your current expansion properly sequenced, or are you building new rooms while the foundation is unstable?",
+journals:["Where in my business, family, or community am I most needed as someone who bears another's weight rather than adding to their load? Am I actually doing that?","Proverbs 24:16 says the righteous fall seven times and rise. What recent fall in my life or business am I still sitting in rather than rising from? What is one step of rising I could take today?"],
+prayer:"Receiving the paraklesis of God before giving it to others. Ask the God of endurance to come alongside you in your current season of heaviness.",
+action:"Identify one person in your team, family, or community who is currently under a weight they cannot bear alone. Take one concrete action this week to come alongside them — not generally, but in the specific thing they are carrying."},
+
+{day:25,date:"Friday, April 25, 2026",readings:"Romans 15:14-33 | Proverbs 25",verseRef:"Romans 15:20",
+verseText:"...and thus I make it my ambition to preach the gospel, not where Christ has already been named, lest I build on someone else's foundation.",
+theme:"Paul's Ambition: The Pioneer Spirit and the Boundaries of Your Calling",
+greek:"Philotimeomai (ambition) literally means 'love of honour' and was generally used negatively of self-seeking ambition. Paul redeems it: a holy ambition for gospel expansion. He does not want to build on someone else's foundation (themelion) — the pioneer instinct is to break new ground. His travel plans reveal a man who thinks in terms of entire regions and strategic corridors.",
+cultural:"Paul's missionary strategy was explicitly urban and strategic: Philippi, Thessalonica, Corinth, Ephesus — all major Roman road hubs and port cities. The gospel would radiate out from these centres along trade routes. He was not just an evangelist; he was a strategic movement architect who understood the geography of influence.",
+crossRefs:["Romans 15:14-33","Isaiah 52:15","Acts 13:1-3","1 Corinthians 3:10-15","Philippians 4:11-13","2 Corinthians 10:15-16"],
+proverbs:"Proverbs 25:2: it is the glory of God to conceal a matter; it is the glory of kings to search it out. V.11: a word aptly spoken is like apples of gold in settings of silver. V.13: like a snow-cooled drink at harvest time is a trustworthy messenger — reliability creates extraordinary value. V.16: if you find honey, eat only enough — too much will make you sick.",
+business:"Paul's ambition was geographically and strategically defined — he knew his lane and refused to compete for another's territory. Diffuse ambition — trying to be everything to everyone — is as dangerous as no ambition. What is your lane? Where have you been called to go where others have not?",
+parenting:"Paul's clarity about his calling gave him the ability to say no to things outside his lane without guilt. Teach your children to identify their lane — what they are uniquely gifted for — so they can eventually decline what is not theirs without the paralysis of FOMO.",
+spiritual:"The pioneer spirit in ministry is not recklessness — it is strategic, Spirit-led movement into new territory. Is there a sphere of your life where you have been called to pioneer but have not yet stepped in? What is holding you back?",
+life:"Proverbs 25:16: too much honey makes you sick. This is the principle of healthy limits applied to every good thing — work, social media, entertainment, even ministry. Where in your life is an excess of something genuinely good currently producing diminishing returns?",
+journals:["What is the specific lane God has called me to? Where do I feel most alive, most fruitful, most truly myself? What would it mean to pursue that with Paul's holy ambition?","Proverbs 25:11 says a word aptly spoken is like apples of gold. What is one word, one conversation that I have been holding back that the right moment is now calling me to deliver?"],
+prayer:"Holy ambition and clear calling. Ask God to clarify your lane, strengthen your pioneer instinct, and give you the courage to go where you have not yet gone.",
+action:"Write a one-paragraph statement of your specific calling — in business, family, ministry, and community. What ground is uniquely yours to occupy? Share it with one trusted person this week."},
+
+{day:26,date:"Saturday, April 26, 2026",readings:"Romans 16:1-16 | Proverbs 26",verseRef:"Romans 16:3-4",
+verseText:"Greet Prisca and Aquila, my fellow workers in Christ Jesus, who risked their necks for my life, to whom not only I give thanks but all the churches of the Gentiles give thanks as well.",
+theme:"The People Behind the Mission: Honouring Those Who Labour Alongside You",
+greek:"Romans 16 contains 26 named individuals — extraordinary for a church Paul had never visited. The words Paul uses are precise: sunergos (fellow worker), diakonos (servant/deacon), prostatis (patron/benefactor), kopiōsas (worked hard). Women are named prominently: Phoebe, Prisca, Mary, Junia — identified as outstanding among the apostles (v.7).",
+cultural:"The greetings reveal the social diversity of the Roman church: Jewish and Gentile names, slave names, aristocratic names. This is a church that crosses every social boundary the Roman world considered permanent. Their unity is itself a statement about what the gospel creates.",
+crossRefs:["Romans 16:1-16","Acts 18:1-3","Philippians 4:3","Colossians 4:15","1 Corinthians 16:15-19","Philemon 1:1-2"],
+proverbs:"Proverbs 26:2: an undeserved curse does not come to rest — false accusations do not permanently land on an innocent person. V.11: as a dog returns to its vomit, so fools repeat their folly. V.17: like one who grabs a stray dog by the ears is someone who rushes into a quarrel not their own. V.20: without a gossip a quarrel dies down.",
+business:"Romans 16 is a masterclass in honouring people specifically. Paul does not give generic 'thanks to the team' — he names people, describes specific contributions, and honours particular sacrifices. When did you last specifically name and honour someone on your team for their particular sacrifice? Specificity in appreciation is exponentially more powerful than generality.",
+parenting:"The presence of women apostles, leaders, and patrons in Romans 16 challenges any domestication of women's gifting. Raise your daughters with the full expectation that they can lead, serve, sacrifice, and build. Raise your sons to honour and partner with gifted women.",
+spiritual:"Paul's community was built on genuine mutual affection, not just shared beliefs. Where has your faith community become transactional — people who share a service — rather than people who genuinely belong to one another?",
+life:"Proverbs 26:20: without wood, a fire goes out; without a gossip, a quarrel dies down. You have significant power to stop the spread of destructive narratives in your family, workplace, and community simply by refusing to carry them. Be the place where the fire dies.",
+journals:["Who in my business, church, or community has 'risked their neck' for me or for our shared mission, and have I specifically, publicly honoured them for it? Who do I need to call or write this week?","Proverbs 26:20 says quarrels die without fuel. Where am I currently adding fuel to a conflict by repeating or rehearsing it? What would it look like to simply stop?"],
+prayer:"Gratitude and specificity in honouring those who labour alongside you. Ask God to bring to mind specific people he wants you to honour.",
+action:"Write a specific, personal acknowledgment to one person this week — naming their exact contribution and the specific difference it made. Make it personal, not generic. Deliver it in writing."},
+
+{day:27,date:"Sunday, April 27, 2026",readings:"Romans 16:17-27 | Proverbs 27",verseRef:"Romans 16:19",
+verseText:"For your obedience is known to all, so that I rejoice over you, but I want you to be wise as to what is good and innocent as to what is evil.",
+theme:"Final Warnings and the Eternal Gospel: Guarding What Has Been Entrusted",
+greek:"Paul's closing warning about those who 'cause divisions and create obstacles' (dichostasia and skandala) is sharp. He says they 'do not serve our Lord Christ but their own appetites' — koilia (belly/appetite) is a vivid term for self-serving motivation dressed in religious language. The closing doxology in vv.25-27 uses mysterion (mystery now revealed) — the gospel was always God's plan.",
+cultural:"The warning about false teachers reflects the actual threat landscape of the early church. The instruction to be 'wise as to what is good and innocent as to what is evil' is drawn from Matthew 10:16. You do not need to be an expert in evil to discern it; deep familiarity with the genuine makes the counterfeit obvious.",
+crossRefs:["Romans 16:17-27","Matthew 10:16","Galatians 1:6-9","Acts 20:28-31","Proverbs 4:14-15","Jude 1:3"],
+proverbs:"Proverbs 27:1: do not boast about tomorrow, for you do not know what a day may bring. V.6: wounds from a friend can be trusted but an enemy multiplies kisses — honest correction from a friend is infinitely more valuable than flattery. V.17: as iron sharpens iron, so one person sharpens another. V.23-24: be sure to know the condition of your flocks — the details of your actual business.",
+business:"Proverbs 27:23-24 is a direct instruction to the business leader: know the actual condition of your operation in detail, not just through reports and dashboards. Leaders who lose touch with operational reality make increasingly poor decisions. When did you last spend time on the actual front lines of your business?",
+parenting:"V.6: faithful are the wounds of a friend. Your children need your honest, loving correction more than your approval. The parent who cannot bring themselves to wound a child with necessary truth is not being kind — they are being cowardly. What truth does your child need to hear that only your love can deliver?",
+spiritual:"Be wise about what is good, innocent about what is evil. Counterfeit detection comes from deep familiarity with the genuine. The most important protection against false teaching is saturation in genuine scripture. What is your plan for growing in biblical depth?",
+life:"V.1: do not boast about tomorrow. Hold your plans and ambitions with open hands — commit fully, grip loosely. Where in your life are you 'boasting about tomorrow' in a way that needs to be re-surrendered to God?",
+journals:["Proverbs 27:6 says wounds from a friend can be trusted. Do I have friends who love me enough to wound me with honest truth? If not, what is preventing those relationships?","Paul warns about those who cause divisions. Is there any voice in my life that consistently produces division, suspicion, or confusion rather than unity and clarity? What should I do about it?"],
+prayer:"Wisdom to guard what has been entrusted — the gospel, your family, your team, your integrity. Ask for discernment to detect the counterfeit.",
+action:"Schedule a front-line visit in your business this week — spend time with the people doing the actual work, not just reviewing the reports. Come with questions, not answers."},
+
+{day:28,date:"Monday, April 28, 2026",readings:"Review: Romans 1–4 | Proverbs 28",verseRef:"Romans 4:3",
+verseText:"Abraham believed God, and it was counted to him as righteousness.",
+theme:"Review Day 1: Identity, Justification, and Faith — Building the Foundation",
+greek:"The sequence of Romans 1-4 is precise: universal indictment (1:18-3:20) followed by universal rescue (3:21-4:25). Dikaiosune theou (the righteousness of God) is both the indictment and the answer — God is both the righteous Judge and the One who provides the righteousness required. The pivot from condemnation to justification is one of the most dramatic theological movements in all of scripture.",
+cultural:"Paul's audience in Rome included Jewish Christians who had returned after Claudius's edict expired and Gentile Christians who had built the church in their absence. The potential for a two-tier Christianity was real and dangerous. The universal indictment of chapters 1-3 was Paul's equaliser.",
+crossRefs:["Romans 1:1-4:25","Genesis 15:6","Psalm 32:1-2","Isaiah 53:1-6","Habakkuk 2:4","Galatians 3:6-9"],
+proverbs:"Proverbs 28:1: the wicked flee though no one pursues, but the righteous are as bold as a lion. V.6: better the poor whose walk is blameless than the rich whose ways are perverse. V.13: whoever conceals their sins does not prosper, but the one who confesses and renounces them finds mercy. V.20: a faithful person will be richly blessed.",
+business:"Review Romans 1-4 with specific attention to business implications: What does universal accountability (ch.2) mean for how you conduct every business interaction? What does justification by faith (ch.3-4) mean for how you measure your own worth and others'? Write 3 key applications you discovered in your first week.",
+parenting:"Proverbs 28:13: whoever conceals their sins does not prosper but one who confesses and renounces them finds mercy. Families that have a culture of honest confession and genuine forgiveness are healthier than those that maintain a performance of perfection. What is the confession culture like in your home?",
+spiritual:"On this review day, read back through your journal entries from Days 1-7. What themes keep emerging? What has God been consistently saying to you? What one truth from Romans 1-4 do you most need to anchor yourself to?",
+life:"Proverbs 28:1: the righteous are as bold as a lion. Bold, lion-like living flows from a clear conscience. Where in your daily life has guilt, shame, or unresolved issues been dampening your natural boldness? What one step of honest confession or restitution would restore your lion's posture?",
+journals:["Looking back over the first 7 days of this study, what has been the single most significant insight? How has it changed my thinking or behaviour?","Proverbs 28:20 contrasts the faithful person with the one eager to get rich quickly. Where on that spectrum am I currently? What does faithful, long-term building look like in my specific context?"],
+prayer:"Consolidation and gratitude. Thank God for what he has shown you in the first section of Romans. Ask him to cement the most important truths into your daily operating reality.",
+action:"Write a one-page summary of your 3 most important personal takeaways from Romans 1-4. Keep it in your study journal as a reference point for the rest of the month."},
+
+{day:29,date:"Tuesday, April 29, 2026",readings:"Review: Romans 5–11 | Proverbs 29",verseRef:"Romans 8:38-39",
+verseText:"...nor anything else in all creation, will be able to separate us from the love of God in Christ Jesus our Lord.",
+theme:"Review Day 2: The Gospel Depth — Union, Transformation, and Sovereignty",
+greek:"Romans 5-11 flows from peace with God (5:1) to no condemnation (8:1) to nothing can separate us (8:38-39) — a deliberate escalation of security. The mystery of Israel's hardening and restoration (chapters 9-11) is Paul's most sustained engagement with theodicy — the justice of God in history. His conclusion in 11:33-36 is not an answer but an act of worship.",
+cultural:"The first-century reader of Romans 5-11 would have understood Paul's two-Adams argument (ch.5), the baptism imagery (ch.6), the law debate (ch.7-8), and the Israel question (ch.9-11) as an integrated argument about what kind of God YHWH is and what kind of people he is creating.",
+crossRefs:["Romans 5:1-11:36","Genesis 1:1-3:24","Exodus 33:19","Isaiah 10:22-23","Jeremiah 31:31-34","Ezekiel 36:24-27"],
+proverbs:"Proverbs 29:2: when the righteous thrive, the people rejoice; when the wicked rule, the people groan. V.11: fools give full vent to their rage, but the wise bring calm in the end. V.18: where there is no vision, the people perish — the Hebrew chazon means prophetic revelation. V.25: fear of man will prove to be a snare, but whoever trusts in the Lord is kept safe.",
+business:"Review Romans 5-11 with these business lenses: Romans 5:3-4 on suffering and character; Romans 8:28 on integration of all things; Romans 9-11 on sovereignty over outcomes. Write 3 key applications that have shifted your perspective on business leadership in this section.",
+parenting:"Proverbs 29:18: where there is no vision, people are unrestrained. Your family needs a vision — a shared story about who you are and where you are going together. Have you articulated a family vision? Consider having a family conversation about this soon.",
+spiritual:"Review your journal entries from Days 8-19. What has the Holy Spirit been persistently saying? What truth about Romans 5-11 has most changed your understanding of who God is? What chapter would you most benefit from re-reading more slowly?",
+life:"Proverbs 29:25: the fear of man is a snare. Where is the fear of man — what others think, say, or do — currently functioning as a snare in your life? Name it specifically.",
+journals:["What has Romans 8 done to my understanding of suffering, of the Spirit's role, and of my security in God? Has this changed my posture in any current difficult situation?","Proverbs 29:18: what is the vision for my family? If I had to articulate it in three sentences, what would I say?"],
+prayer:"Deepening. Ask God to take the theology of Romans 5-11 from head knowledge to lived reality in the most resistant areas of your life.",
+action:"Write a 3-sentence family vision statement. Share it with your family this week and invite their input. Make it a living document, not a one-time exercise."},
+
+{day:30,date:"Wednesday, April 30, 2026",readings:"Review: Romans 12–16 | Proverbs 30",verseRef:"Romans 12:1",
+verseText:"I appeal to you therefore, brothers, by the mercies of God, to present your bodies as a living sacrifice, holy and acceptable to God, which is your spiritual worship.",
+theme:"Final Review: The Gospel Made Flesh — Living Sacrifice in Every Sphere",
+greek:"The entire practical section of Romans 12-16 flows from 'therefore' (oun) — the mercies of God described in chapters 1-11 produce the transformed life of chapters 12-16. Logike latreia (spiritual worship) literally means rational/word-based service — this is intelligent, whole-life worship that makes sense in the light of who God is. The final benediction in 16:25-27 ties everything together.",
+cultural:"Romans ends as it begins — with the gospel producing a community of obedient faith among all nations. The bookends of the letter (1:5 and 16:26) both use the phrase 'obedience of faith' (hupakoe pisteos) — not merely intellectual assent, not merely moral effort, but the responsive obedience of a person who has truly believed.",
+crossRefs:["Romans 12:1-16:27","Hebrews 12:1-2","1 Peter 2:4-5","Micah 6:8","Matthew 5:13-16","Revelation 22:20"],
+proverbs:"Proverbs 30 — the words of Agur — opens with stunning humility: 'Surely I am too stupid to be a man; I have not the understanding of a man.' This is the posture of a person who has seen God's incomprehensibility and responded correctly. V.8-9: give me neither poverty nor riches but give me only my daily bread — the prayer for sufficiency. V.24-28: four small creatures with extraordinary wisdom. Greatness often comes in small, unimpressive packages.",
+business:"Romans 12-16 is 30 days of business ethics compressed: no hypocrisy, serve diligently, honour authority, use strength to carry the weak, know your lane, honour your people. Write your final business commitment: what one change are you making as a result of this month's study that will most change how you conduct your business?",
+parenting:"A month of Romans and Proverbs has given you an extraordinary foundation for intentional parenting. Write your final parenting commitment: what one change in how you parent — in language, presence, discipline, or vision — are you taking out of this study?",
+spiritual:"Today marks 30 days of sustained scripture engagement. This is spiritual muscle being built. Write your assessment of your own spiritual growth this month: what has changed in how you think about God, yourself, and your calling? What will you do in May to continue?",
+life:"Proverbs 30:8-9 is one of the most countercultural prayers in scripture — asking for neither poverty nor riches, only daily bread. It is the prayer of a person genuinely content with sufficiency. Can you pray this prayer honestly? What would change in your life if you could?",
+journals:["As I finish Romans, what is the one truth from this entire letter that I most need to carry into May and beyond? Write it as a declaration.","Proverbs 30:8-9 asks for daily bread, not abundance. Am I able to honestly pray for sufficiency rather than excess? What does contentment look like in my specific life?"],
+prayer:"Consecration and commission. Thank God for 30 days of his word. Offer your body, business, family, and future as a living sacrifice. Ask for grace to live Romans out rather than merely having studied it.",
+action:"Write a one-page 'Romans Commitment' — one specific commitment each for business, parenting, spiritual growth, and life in general that flows directly from this study. Date it, sign it, and share it with one accountable person."},
+];
+
+// ── STATE ─────────────────────────────────────────────────
+const STORAGE_KEY = 'romans_app_2026';
+let completedDays = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+let currentDay = 1;
+
+function saveProgress() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(completedDays));
+}
+
+function updateProgressBar() {
+  const count = completedDays.length;
+  const pct = (count / 30) * 100;
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressCount').textContent = count + ' / 30 days';
+}
+
+// ── BUILD NAV ─────────────────────────────────────────────
+function buildNav() {
+  const nav = document.getElementById('dayNav');
+  DAYS.forEach(d => {
+    const btn = document.createElement('button');
+    btn.className = 'day-nav-btn' + (completedDays.includes(d.day) ? ' done' : '') + (d.day === 1 ? ' active' : '');
+    btn.id = 'navBtn' + d.day;
+    const shortTheme = d.theme.split(':')[0];
+    btn.innerHTML = `<span class="check">${completedDays.includes(d.day) ? '✓' : ''}</span><span class="day-num">${d.day}</span><span class="day-nav-label">${shortTheme}<small>${d.date.split(',')[0]}</small></span>`;
+    btn.onclick = () => showDay(d.day);
+    nav.appendChild(btn);
+  });
+}
+
+// ── BUILD ALL CARDS ───────────────────────────────────────
+function buildCards() {
+  const container = document.getElementById('dayCards');
+
+  DAYS.forEach(d => {
+    const card = document.createElement('div');
+    card.className = 'day-card' + (d.day === 1 ? ' visible' : '');
+    card.id = 'card' + d.day;
+
+    const isDone = completedDays.includes(d.day);
+
+    // Cross-ref links
+    const crHTML = d.crossRefs.map(r => crossRefLink(r)).join('');
+
+    card.innerHTML = `
+      <div class="day-header">
+        <div class="day-header-left">
+          <div class="day-num-large">DAY ${d.day}</div>
+          <div class="day-date">${d.date.toUpperCase()}</div>
+        </div>
+        <div class="day-header-right">
+          <div class="readings-label">Today's Readings</div>
+          <div class="readings-text">${d.readings}</div>
+        </div>
+      </div>
+
+      <div class="theme-bar">${d.theme}</div>
+
+      <div class="complete-bar">
+        <button class="complete-btn${isDone ? ' done' : ''}" id="completeBtn${d.day}" onclick="toggleComplete(${d.day})">
+          <span class="cb-icon">${isDone ? '✅' : '⬜'}</span>
+          ${isDone ? 'Completed' : 'Mark as Complete'}
+        </button>
+      </div>
+
+      ${section('Key Verse', 'verse', `
+        <div class="key-verse-box">
+          <div class="verse-ref">${bibleLink(d.verseRef)}</div>
+          <div class="verse-text">"${d.verseText}"</div>
+        </div>
+      `)}
+
+      ${section('Greek & Hebrew Insight', 'greek', `
+        <div class="insight-box greek"><div class="insight-box-label">Greek & Hebrew Insight</div>${d.greek}</div>
+      `)}
+
+      ${section('Cultural & Historical Context', 'cultural', `
+        <div class="insight-box cultural"><div class="insight-box-label">Cultural & Historical Context</div>${d.cultural}</div>
+      `)}
+
+      ${section('Cross-References', 'crossref', `
+        <div class="crossref-box"><ul>${crHTML}</ul></div>
+      `)}
+
+      ${section('Proverbs Insight', 'proverbs', `
+        <div class="insight-box proverbs"><div class="insight-box-label">Proverbs Insight</div>${d.proverbs}</div>
+      `)}
+
+      ${section('Application', 'app', `
+        <div class="app-grid">
+          <div class="app-cell business"><div class="app-cell-title">Business (40%)</div><p>${d.business}</p></div>
+          <div class="app-cell parenting"><div class="app-cell-title">Parenting & Family (20%)</div><p>${d.parenting}</p></div>
+          <div class="app-cell spiritual"><div class="app-cell-title">Spiritual Growth (20%)</div><p>${d.spiritual}</p></div>
+          <div class="app-cell life"><div class="app-cell-title">Life in General (20%)</div><p>${d.life}</p></div>
+        </div>
+      `)}
+
+      ${section('Journal Prompts', 'journal', `
+        <div class="journal-box"><ol>${d.journals.map(j => `<li>${j}</li>`).join('')}</ol></div>
+      `)}
+
+      ${section('Prayer Focus & Action Step', 'pa', `
+        <div class="pa-grid">
+          <div class="pa-cell prayer"><div class="pa-cell-title">Prayer Focus</div><p>${d.prayer}</p></div>
+          <div class="pa-cell action"><div class="pa-cell-title">Action Step</div><p>${d.action}</p></div>
+        </div>
+      `)}
+
+      ${section('Notes / Journal', 'notes', `
+        <div class="notes-area"><textarea placeholder="Write your reflections here..."></textarea></div>
+      `)}
+    `;
+
+    container.appendChild(card);
+  });
+
+  // attach collapse toggles
+  document.querySelectorAll('.section-header').forEach(hdr => {
+    hdr.addEventListener('click', () => {
+      hdr.closest('.section').classList.toggle('collapsed');
+      // Update max-height
+      const body = hdr.nextElementSibling;
+      if (hdr.closest('.section').classList.contains('collapsed')) {
+        body.style.maxHeight = '0';
+      } else {
+        body.style.maxHeight = body.scrollHeight + 'px';
+      }
+    });
+    // init max-height
+    const body = hdr.nextElementSibling;
+    body.style.maxHeight = body.scrollHeight + 500 + 'px';
+  });
+}
+
+function section(title, type, bodyHTML) {
+  return `<div class="section">
+    <div class="section-header ${type}-hdr">
+      <span class="section-title ${type}-t">${title.toUpperCase()}</span>
+      <span class="section-chevron">▾</span>
+    </div>
+    <div class="section-body">${bodyHTML}</div>
+  </div>`;
+}
+
+// ── NAVIGATION ────────────────────────────────────────────
+function showDay(dayNum) {
+  document.querySelectorAll('.day-card').forEach(c => c.classList.remove('visible'));
+  document.querySelectorAll('.day-nav-btn').forEach(b => b.classList.remove('active'));
+
+  document.getElementById('card' + dayNum).classList.add('visible');
+  document.getElementById('navBtn' + dayNum).classList.add('active');
+  currentDay = dayNum;
+
+  // Re-init section heights after render
+  setTimeout(() => {
+    document.querySelectorAll('#card' + dayNum + ' .section-body').forEach(body => {
+      body.style.maxHeight = body.scrollHeight + 500 + 'px';
+    });
+  }, 50);
+
+  // Scroll to top of main
+  document.getElementById('main').scrollTo({ top: 0, behavior: 'smooth' });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  closeSidebar();
+}
+
+// ── COMPLETE TOGGLE ───────────────────────────────────────
+function toggleComplete(dayNum) {
+  const btn = document.getElementById('completeBtn' + dayNum);
+  const navBtn = document.getElementById('navBtn' + dayNum);
+  const check = navBtn.querySelector('.check');
+
+  if (completedDays.includes(dayNum)) {
+    completedDays = completedDays.filter(d => d !== dayNum);
+    btn.classList.remove('done');
+    btn.innerHTML = '<span class="cb-icon">⬜</span> Mark as Complete';
+    navBtn.classList.remove('done');
+    check.textContent = '';
+  } else {
+    completedDays.push(dayNum);
+    btn.classList.add('done');
+    btn.innerHTML = '<span class="cb-icon">✅</span> Completed';
+    navBtn.classList.add('done');
+    check.textContent = '✓';
+  }
+  saveProgress();
+  updateProgressBar();
+}
+
+// ── SIDEBAR (MOBILE) ──────────────────────────────────────
+function toggleSidebar() {
+  const sb = document.getElementById('sidebar');
+  const overlay = document.getElementById('overlay');
+  sb.classList.toggle('open');
+  overlay.classList.toggle('show');
+}
+function closeSidebar() {
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('overlay').classList.remove('show');
+}
+
+// ── INIT ──────────────────────────────────────────────────
+buildNav();
+buildCards();
+updateProgressBar();
+</script>
+</body>
+</html>
